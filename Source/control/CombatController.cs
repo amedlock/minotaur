@@ -94,7 +94,7 @@ public partial class CombatController : Node
       return;
     }
 
-    GD.Print("Starting Combat");
+    // GD.Print("Starting Combat");
     _gameModel.PlayerState = PlayerState.Combat;
     _enemyCell = cell;
     // coming back to the enemy just retreated from does not restart its attack timer
@@ -121,13 +121,6 @@ public partial class CombatController : Node
   {
     if (_gameModel.PlayerState != PlayerState.Combat)
     {
-      SetProcess(false);
-      return;
-    }
-
-    if (_playerData.IsDead)
-    {
-      _mainGame.GameOver();
       SetProcess(false);
       return;
     }
@@ -175,6 +168,23 @@ public partial class CombatController : Node
       EnemyFire();
       _enemyTurn = 0;
     }
+  }
+
+  // ends combat on the spot: weapons in flight vanish and land no damage
+  private void Stop()
+  {
+    SetProcess(false);
+    _playerAnim.Stop();
+    _enemyAnim.Stop();
+    _playerAudio.Stop();
+    _enemyAudio.Stop();
+    _playerWeapon.Visible = false;
+    _enemyWeapon.Visible = false;
+    _playerItem = null;
+    _enemyItem = null;
+    _playerAttack = false;
+    _playerRetreat = false;
+    _gameModel.PlayerState = PlayerState.Idle;
   }
 
   // ends combat with the enemy still alive, it keeps the damage it has taken
@@ -252,7 +262,7 @@ public partial class CombatController : Node
     _playerItem = null;
     if (_broken)
     {
-      GD.Print("Weapon broke");
+      //GD.Print("Weapon broke");
       _playerData.RightHand = null;
     }
 
@@ -269,6 +279,11 @@ public partial class CombatController : Node
     if (_enemy == null || _enemyItem == null) return;
     _gameModel.DamagePlayer(_enemyItem);
     _enemyHasFired = true;
+    if (_playerData.IsDead)
+    {
+      Stop();
+      _mainGame.GameOver();
+    }
   }
 
 
@@ -276,7 +291,8 @@ public partial class CombatController : Node
   {
     _enemyItem = _gameModel.FindWeapon(_enemy.Info);
     if (_enemyItem == null) return;
-    _enemyWeapon.RegionRect = _enemyItem.Image;
+    // what flies is the projectile (a book or bow shoots, it is not thrown)
+    _enemyWeapon.RegionRect = _enemyItem.Projectile;
     _enemyWeapon.Modulate = _enemyItem.Color;
     var fx = GetSoundFx(_enemyItem);
     if (fx != null)

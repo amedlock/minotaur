@@ -30,9 +30,4 @@ public class LevelInfo
     };
   }
 
-
-  public bool HasItem(ItemInfo itemInfo)
-  {
-    return itemInfo.NeedsKey;
-  }
 }

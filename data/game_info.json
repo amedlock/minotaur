@@ -121,22 +121,22 @@
 			"lich": { "min_level": 10, "war_hp": 30, "mind_hp": 50, "armor": 7, "magic_weapon": "staff", "weapon_tiers": [2,3,4] }
 		},
 		"both":{
-			"ghoul": { "min_level": 1, "war_hp": 7, "mind_hp": 5, "armor": 1, "war_weapon": "axe", "magic_weapon": "wand", "weapon_tiers": [3,4,5] },
-			"wraith": { "min_level": 1, "war_hp": 14, "mind_hp": 18, "armor": 6, "war_weapon": "spear", "magic_weapon": "staff", "weapon_tiers": [0,2,4] },
-			"wraith_shield": { "min_level": 2, "war_hp": 17, "mind_hp": 22, "armor": 8, "war_weapon": "spear", "magic_weapon": "staff", "weapon_tiers": [1,3,5] },
+			"ghoul": { "min_level": 3, "war_hp": 20, "mind_hp": 20, "armor": 1, "war_weapon": "axe", "magic_weapon": "wand", "weapon_tiers": [3,4,5] },
+			"wraith": { "min_level": 4, "war_hp": 40, "mind_hp": 45, "armor": 6, "war_weapon": "spear", "magic_weapon": "staff", "weapon_tiers": [0,2,4] },
+			"wraith_shield": { "min_level": 5, "war_hp": 55, "mind_hp": 60, "armor": 8, "war_weapon": "spear", "magic_weapon": "staff", "weapon_tiers": [1,3,5] },
 			"golem": { "min_level": 3, "war_hp": 19, "mind_hp": 24, "armor": 4, "war_weapon": "axe", "magic_weapon": "book", "weapon_tiers": [1,2,3] },
 			"evil_eye": { "min_level": 4, "war_hp": 21, "mind_hp": 26, "armor": 18, "war_weapon": "dagger", "magic_weapon": "book", "weapon_tiers": [2,3,4] },
 			"vampire": { "min_level": 7, "war_hp": 50, "mind_hp": 45, "armor": 10, "war_weapon": "spear", "magic_weapon": "staff", "weapon_tiers": [2,3,4] },
 			"undead_dragon": { "min_level": 10, "war_hp": 60, "mind_hp": 60, "armor": 10, "war_weapon": "spear", "magic_weapon": "staff", "weapon_tiers": [2,3,4] }
 		},
 		"special":{
-			"minotaur": { "min_level": 1, "war_hp": 80, "mind_hp": 65, "armor": 10, "war_weapon": "spear", "magic_weapon": "staff", "weapon_tiers": [3] }
+			"minotaur": { "min_level": 1, "war_hp": 80, "mind_hp": 65, "armor": 10, "war_weapon": "spear", "magic_weapon": "staff", "weapon_tiers": [1,2,3,3] }
 		}
   },
   "items":{
 		"weapons":{
 			"bow": { "type": "war", "power": [6,9,15,21,27,33], "ammo": "arrows", "projectile": "arrow", "break_chance": 30 },
-			"crossbow": { "type": "war", "power": [18,24,30,36,42,99], "ammo": "arrows", "projectile": "arrow", "break_chance": 30 },
+			"crossbow": { "type": "war", "min_level": 3, "power": [18,24,30,36,42,99], "ammo": "arrows", "projectile": "arrow", "break_chance": 30 },
 			"dagger": { "type": "war", "power": [9,15,21,30,42,57], "single_use": true, "spin": true },
 			"dart": { "type": "war", "power": [21,27,33,42,57,75], "single_use": true },
 			"spear": { "type": "war", "power": [27,33,45,69,84,99], "single_use": true },
@@ -161,11 +161,11 @@
 			"ring": [[4,8],[8,16],[9,19],[13,26],[16,33],[20,40]]
 		},
 		"containers":{
-			"small_bag": { "value": 1, "needs_key": false },
-			"bag": { "value": 2, "needs_key": false },
-			"box": { "value": 3, "needs_key": false },
-			"pack": { "value": 4, "needs_key": false },
-			"chest": { "value": 6, "needs_key": false }
+			"small_bag": { "needs_key": false },
+			"bag": { "needs_key": false },
+			"box": { "needs_key": true },
+			"pack": { "needs_key": true },
+			"chest": { "needs_key": true }
 		},
 		"money":{
 			"coins": [1, 10, 30, 170],
@@ -175,14 +175,14 @@
 			"chalice": [7, 120, 250, 400],
 			"crown": [9, 300, 500, 600]
 		},
-		"keys": { 
+		"keys": {
 			"Tan": 1,
-			"Orange": 2,
-			"Blue":3
+			"Orange": 4,
+			"Blue": 7
 		},
 		"specials":{
-			"quiver": { "icon": "quiver", "min_level": 1, "color": "Tan", "use": "arrows", "amount": 6 },
-			"food": { "icon": "food", "min_level": 1, "color": "Tan", "use": "food", "amount": 6, "amount_max": 9 },
+			"quiver": { "icon": "quiver", "min_level": 1, "color": "Tan", "use": "arrows", "amount": 5 },
+			"food": { "icon": "food", "min_level": 1, "color": "Tan", "use": "food", "amount": 5, "amount_max": 7 },
 			"treasure": { "icon": "treasure", "min_level": 1, "color": "Yellow", "use": "win" },
 			"ladder": { "icon": "ladder", "min_level": 1, "color": "Tan", "use": "exit" }
 		}

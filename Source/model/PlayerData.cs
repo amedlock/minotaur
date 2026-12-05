@@ -126,7 +126,7 @@ public class PlayerData
     private set => SetItem(ref _key, value);
   }
 
-  // damage of the weapon in the right hand
+  // damage rating of the weapon in the right hand
   public int WarDamage => RightHand is { IsWar: true } ? RightHand.Stat1 : 0;
   public int MindDamage => RightHand is { IsMagic: true } ? RightHand.Stat1 : 0;
 

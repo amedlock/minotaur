@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cj5mp24r14cy3" path="res://Source/views/Hud.cs" id="1_lgx6c"]
 [ext_resource type="FontFile" uid="uid://0ba6ubjsj10p" path="res://data/font/system36.fnt" id="2"]
+[ext_resource type="Theme" uid="uid://bdkxr0dc40vlv" path="res://data/game_theme.tres" id="2_e3sqb"]
 [ext_resource type="Texture2D" uid="uid://6pe4dcu5f7bb" path="res://data/hud/hands.png" id="3"]
 [ext_resource type="Texture2D" uid="uid://d06ijpp0sgcwv" path="res://data/items/item_sheet.png" id="4"]
 [ext_resource type="Shape2D" path="res://data/hud/hand_collision_shape.tres" id="5"]
@@ -12,17 +13,18 @@
 [ext_resource type="Script" uid="uid://d2f8r3xxnpbtu" path="res://Source/views/PackSlot.cs" id="9_f75ge"]
 [ext_resource type="PackedScene" uid="uid://bev6h8xgfuapk" path="res://data/hud/armor_items.tscn" id="9_pvoon"]
 
-[node name="HUD" type="Node2D"]
+[node name="HUD" type="Node2D" unique_id=1743851770]
 texture_filter = 3
 script = ExtResource("1_lgx6c")
 
-[node name="Stats" type="Panel" parent="."]
+[node name="Stats" type="Panel" parent="." unique_id=1795681439]
 offset_left = 1025.0
 offset_top = 555.0
 offset_right = 1275.0
 offset_bottom = 711.0
+theme = ExtResource("2_e3sqb")
 
-[node name="HPLabel" type="Label" parent="Stats"]
+[node name="HPLabel" type="Label" parent="Stats" unique_id=1505415359]
 layout_mode = 0
 offset_left = 5.0
 offset_top = 6.0
@@ -31,8 +33,10 @@ offset_bottom = 36.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2")
 text = "Health:"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="HPDisplay" type="Label" parent="Stats"]
+[node name="HPDisplay" type="Label" parent="Stats" unique_id=427120470]
 layout_mode = 0
 offset_left = 160.0
 offset_top = 6.0
@@ -40,8 +44,10 @@ offset_right = 246.0
 offset_bottom = 36.0
 theme_override_fonts/font = ExtResource("2")
 text = "27/27"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="MindLabel" type="Label" parent="Stats"]
+[node name="MindLabel" type="Label" parent="Stats" unique_id=1379882144]
 layout_mode = 0
 offset_left = 3.0
 offset_top = 36.0
@@ -49,8 +55,10 @@ offset_right = 147.0
 offset_bottom = 66.0
 theme_override_fonts/font = ExtResource("2")
 text = "Mind:"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="MindDisplay" type="Label" parent="Stats"]
+[node name="MindDisplay" type="Label" parent="Stats" unique_id=1778218683]
 layout_mode = 0
 offset_left = 160.0
 offset_top = 36.0
@@ -58,8 +66,10 @@ offset_right = 246.0
 offset_bottom = 66.0
 theme_override_fonts/font = ExtResource("2")
 text = "27/27"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="ArmorLabel" type="Label" parent="Stats"]
+[node name="ArmorLabel" type="Label" parent="Stats" unique_id=1674825149]
 layout_mode = 0
 offset_left = 1.0
 offset_top = 66.0
@@ -67,8 +77,10 @@ offset_right = 145.0
 offset_bottom = 96.0
 theme_override_fonts/font = ExtResource("2")
 text = "Armor:"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="ArmorDisplay" type="Label" parent="Stats"]
+[node name="ArmorDisplay" type="Label" parent="Stats" unique_id=2133906785]
 layout_mode = 0
 offset_left = 160.0
 offset_top = 66.0
@@ -76,8 +88,10 @@ offset_right = 246.0
 offset_bottom = 96.0
 theme_override_fonts/font = ExtResource("2")
 text = "6/0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="DamageLabel" type="Label" parent="Stats"]
+[node name="DamageLabel" type="Label" parent="Stats" unique_id=601748260]
 layout_mode = 0
 offset_left = 2.0
 offset_top = 96.0
@@ -85,8 +99,10 @@ offset_right = 146.0
 offset_bottom = 126.0
 theme_override_fonts/font = ExtResource("2")
 text = "Damage:"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="DamageDisplay" type="Label" parent="Stats"]
+[node name="DamageDisplay" type="Label" parent="Stats" unique_id=1622524793]
 layout_mode = 0
 offset_left = 160.0
 offset_top = 96.0
@@ -94,8 +110,10 @@ offset_right = 246.0
 offset_bottom = 126.0
 theme_override_fonts/font = ExtResource("2")
 text = "12/0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="GoldLabel" type="Label" parent="Stats"]
+[node name="GoldLabel" type="Label" parent="Stats" unique_id=1858375813]
 layout_mode = 0
 offset_left = 2.0
 offset_top = 126.0
@@ -103,8 +121,10 @@ offset_right = 146.0
 offset_bottom = 156.0
 theme_override_fonts/font = ExtResource("2")
 text = "Gold:"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="GoldDisplay" type="Label" parent="Stats"]
+[node name="GoldDisplay" type="Label" parent="Stats" unique_id=1496737363]
 layout_mode = 0
 offset_left = 160.0
 offset_top = 126.0
@@ -112,8 +132,10 @@ offset_right = 246.0
 offset_bottom = 156.0
 theme_override_fonts/font = ExtResource("2")
 text = "12/0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Hands" type="Control" parent="."]
+[node name="Hands" type="Control" parent="." unique_id=340767783]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 625.0
@@ -121,45 +143,45 @@ offset_top = 655.0
 offset_right = 665.0
 offset_bottom = 695.0
 
-[node name="background" type="Sprite2D" parent="Hands"]
+[node name="background" type="Sprite2D" parent="Hands" unique_id=1339760823]
 position = Vector2(-2.5, -30)
 texture = ExtResource("3")
 
-[node name="Left" type="Area2D" parent="Hands/background"]
+[node name="Left" type="Area2D" parent="Hands/background" unique_id=1275154524]
 position = Vector2(-84.65, -1.04)
 scale = Vector2(1.25, 1.25)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hands/background/Left"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hands/background/Left" unique_id=1901581781]
 position = Vector2(-0.40744, -0.187561)
 shape = ExtResource("5")
 
-[node name="Sprite2D" type="Sprite2D" parent="Hands/background/Left"]
+[node name="Sprite2D" type="Sprite2D" parent="Hands/background/Left" unique_id=1803231475]
 texture = ExtResource("4")
 region_enabled = true
 
-[node name="Feet" type="Area2D" parent="Hands/background"]
+[node name="Feet" type="Area2D" parent="Hands/background" unique_id=963856980]
 position = Vector2(0.27, -0.71)
 scale = Vector2(1.25, 1.25)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hands/background/Feet"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hands/background/Feet" unique_id=1225198408]
 shape = ExtResource("5")
 
-[node name="Sprite2D" type="Sprite2D" parent="Hands/background/Feet"]
+[node name="Sprite2D" type="Sprite2D" parent="Hands/background/Feet" unique_id=99520797]
 texture = ExtResource("4")
 region_enabled = true
 
-[node name="Right" type="Area2D" parent="Hands/background"]
+[node name="Right" type="Area2D" parent="Hands/background" unique_id=1636684943]
 position = Vector2(84.7, -1.59)
 scale = Vector2(1.25, 1.25)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hands/background/Right"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hands/background/Right" unique_id=495050264]
 shape = ExtResource("5")
 
-[node name="Sprite2D" type="Sprite2D" parent="Hands/background/Right"]
+[node name="Sprite2D" type="Sprite2D" parent="Hands/background/Right" unique_id=172939463]
 texture = ExtResource("4")
 region_enabled = true
 
-[node name="ArrowsDisplay" type="Label" parent="Hands"]
+[node name="ArrowsDisplay" type="Label" parent="Hands" unique_id=1114224135]
 layout_mode = 0
 offset_left = -125.0
 offset_top = 12.0
@@ -168,8 +190,10 @@ offset_bottom = 32.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("6")
 text = "Arrows:6"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="LevelDisplay" type="Label" parent="Hands"]
+[node name="LevelDisplay" type="Label" parent="Hands" unique_id=230357720]
 layout_mode = 0
 offset_left = -43.0
 offset_top = 13.0
@@ -177,8 +201,10 @@ offset_right = 35.0
 offset_bottom = 33.0
 theme_override_fonts/font = ExtResource("6")
 text = "Level: 1"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="FoodDisplay" type="Label" parent="Hands"]
+[node name="FoodDisplay" type="Label" parent="Hands" unique_id=969601022]
 layout_mode = 0
 offset_left = 45.0
 offset_top = 12.0
@@ -186,8 +212,10 @@ offset_right = 122.0
 offset_bottom = 37.0
 theme_override_fonts/font = ExtResource("6")
 text = "Food: 3"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Pack" type="Control" parent="."]
+[node name="Pack" type="Control" parent="." unique_id=1728196572]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 39.6668
@@ -195,63 +223,63 @@ offset_top = 591.829
 offset_right = 39.6668
 offset_bottom = 591.829
 
-[node name="bg" type="Sprite2D" parent="Pack"]
+[node name="bg" type="Sprite2D" parent="Pack" unique_id=1352855132]
 position = Vector2(61, 28)
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("7")
 
-[node name="Slot1" parent="Pack" instance=ExtResource("8")]
+[node name="Slot1" parent="Pack" unique_id=313435052 instance=ExtResource("8")]
 position = Vector2(0.700001, -36.7963)
 script = ExtResource("9_f75ge")
 SlotNumber = 1
 
-[node name="Slot2" parent="Pack" instance=ExtResource("8")]
+[node name="Slot2" parent="Pack" unique_id=1270733557 instance=ExtResource("8")]
 position = Vector2(58.3332, -36.829)
 script = ExtResource("9_f75ge")
 SlotNumber = 2
 
-[node name="Slot3" parent="Pack" instance=ExtResource("8")]
+[node name="Slot3" parent="Pack" unique_id=1857029950 instance=ExtResource("8")]
 position = Vector2(117.333, -36.829)
 script = ExtResource("9_f75ge")
 SlotNumber = 3
 
-[node name="Slot4" parent="Pack" instance=ExtResource("8")]
+[node name="Slot4" parent="Pack" unique_id=1424687005 instance=ExtResource("8")]
 position = Vector2(-0.59874, 21.5545)
 script = ExtResource("9_f75ge")
 SlotNumber = 4
 
-[node name="Slot5" parent="Pack" instance=ExtResource("8")]
+[node name="Slot5" parent="Pack" unique_id=257292164 instance=ExtResource("8")]
 position = Vector2(58.3332, 22.171)
 script = ExtResource("9_f75ge")
 SlotNumber = 5
 
-[node name="Slot6" parent="Pack" instance=ExtResource("8")]
+[node name="Slot6" parent="Pack" unique_id=843556631 instance=ExtResource("8")]
 position = Vector2(117.333, 21.171)
 script = ExtResource("9_f75ge")
 SlotNumber = 6
 
-[node name="Slot7" parent="Pack" instance=ExtResource("8")]
+[node name="Slot7" parent="Pack" unique_id=883458679 instance=ExtResource("8")]
 position = Vector2(-0.666801, 82.171)
 script = ExtResource("9_f75ge")
 SlotNumber = 7
 
-[node name="Slot8" parent="Pack" instance=ExtResource("8")]
+[node name="Slot8" parent="Pack" unique_id=302593136 instance=ExtResource("8")]
 position = Vector2(58.3332, 81.1711)
 script = ExtResource("9_f75ge")
 SlotNumber = 8
 
-[node name="Slot9" parent="Pack" instance=ExtResource("8")]
+[node name="Slot9" parent="Pack" unique_id=241754606 instance=ExtResource("8")]
 position = Vector2(117.352, 82.0269)
 script = ExtResource("9_f75ge")
 SlotNumber = 9
 
-[node name="ArmorItems" parent="." instance=ExtResource("9_pvoon")]
+[node name="ArmorItems" parent="." unique_id=724581463 instance=ExtResource("9_pvoon")]
 offset_left = 196.0
 offset_top = 531.0
 offset_right = 196.0
 offset_bottom = 531.0
 
-[node name="Compass" type="Sprite2D" parent="."]
+[node name="Compass" type="Sprite2D" parent="." unique_id=41032254]
 position = Vector2(920, 640)
 scale = Vector2(3, 3)
 texture = ExtResource("9")

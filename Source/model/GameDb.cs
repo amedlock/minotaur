@@ -18,6 +18,10 @@ public class GameDb
   private static readonly List<string> MagicColors = ["Blue", "Grey", "White", "Pink", "Red", "Purple"];
   private static readonly List<string> ContainerColors = ["Tan", "Orange", "Blue"];
 
+  // enemy colour variants 0..2: HP multiplier and armor added to the JSON base
+  private static readonly float[] EnemyColorHp = [1f, 1.6f, 2.5f];
+  private static readonly int[] EnemyColorArmor = [0, 3, 6];
+
   private readonly System.Collections.Generic.Dictionary<string, Color> _colors = new();
   private readonly System.Collections.Generic.Dictionary<string, Rect2I> _icons = new();
   private readonly Vector2I _imageSize = new(32, 32);
@@ -34,6 +38,9 @@ public class GameDb
 
   // the one special enemy, not part of the random placement
   public EnemyInfo Minotaur { get; private set; }
+
+  // its weapon tier for skill 1..4, shorter games meet it shallower so it hits softer
+  public int[] MinotaurTiers { get; private set; }
 
   // sound name to resource path
   public System.Collections.Generic.Dictionary<string, string> Sounds { get; } = new();
@@ -117,6 +124,7 @@ public class GameDb
     LoadEnemies(enemies, "both", EnemyType.Both);
     var special = (Dictionary)((Dictionary)enemies["special"])["minotaur"];
     Minotaur = NewEnemy("minotaur", special, EnemyType.Both, 0, _colors["White"]);
+    MinotaurTiers = ((Array)special["weapon_tiers"]).Select(t => (int)t).ToArray();
     LoadItems((Dictionary)data["items"]);
   }
 
@@ -198,9 +206,9 @@ public class GameDb
     info.Color = color;
     info.ImageRect = _icons[name];
     info.Power = power;
-    info.WarHp = (int)stats["war_hp"];
-    info.MindHp = (int)stats["mind_hp"];
-    info.Armor = (int)stats["armor"];
+    info.WarHp = Mathf.RoundToInt((int)stats["war_hp"] * EnemyColorHp[power]);
+    info.MindHp = Mathf.RoundToInt((int)stats["mind_hp"] * EnemyColorHp[power]);
+    info.Armor = (int)stats["armor"] + EnemyColorArmor[power];
     info.WarWeapon = Text(stats, "war_weapon");
     info.MagicWeapon = Text(stats, "magic_weapon");
     info.WeaponTier = (int)((Array)stats["weapon_tiers"])[power];
@@ -214,7 +222,7 @@ public class GameDb
     LoadArmor((Dictionary)items["armor"], WarColors);
     LoadArmor((Dictionary)items["rings"], MagicColors, ArmorSlot.Ring);
     LoadKeyItems((Dictionary)items["keys"], _icons["key"], ItemType.Key, "key");
-    LoadContainers((Dictionary)items["containers"]);
+    LoadContainers((Dictionary)items["containers"], (Dictionary)items["keys"]);
     LoadMoney((Dictionary)items["money"]);
   }
 
@@ -267,7 +275,8 @@ public class GameDb
       var n = 0;
       foreach (var power in (Array)info["power"])
       {
-        var minLvl = n * 2 + 1;
+        // colours come every 2 levels from the weapon's "min_level" (default 1)
+        var minLvl = n * 2 + Math.Max(Number(info, "min_level"), 1);
         var icon = _icons[Text(info, "icon") ?? name];
         var item = AddItem(name, itemType, icon, _colors[colorNames[n]], minLvl, (int)power, 0);
         item.Ammo = Text(info, "ammo");
@@ -320,18 +329,18 @@ public class GameDb
     return Enum.TryParse(name, true, out ArmorSlot slot) ? slot : ArmorSlot.None;
   }
 
-  private void LoadContainers(Dictionary data)
+  // a container colour first appears at the depth its key colour does ("keys" in the JSON)
+  private void LoadContainers(Dictionary data, Dictionary keyDepths)
   {
     var n = 1;
     foreach (var pair in data)
     {
       var name = (string)pair.Key;
       var info = (Dictionary)pair.Value;
-      var baseDepth = (int)info["value"];
       foreach (var color in ContainerColors)
       {
         var keyLevel = ContainerColors.IndexOf(color);
-        var minDepth = baseDepth * 2;
+        var minDepth = (int)keyDepths[color];
         var item = AddItem(name, ItemType.Container, _icons[name], _colors[color], minDepth, keyLevel, n);
         item.NeedsKey = Flag(info, "needs_key");
       }

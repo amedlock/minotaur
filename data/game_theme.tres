@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://bdkxr0dc40vlv"]
+
+[ext_resource type="FontFile" uid="uid://0ba6ubjsj10p" path="res://data/font/system36.fnt" id="1_f0fws"]
+
+[resource]
+default_font = ExtResource("1_f0fws")
+default_font_size = 24

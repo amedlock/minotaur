@@ -11,6 +11,9 @@ namespace minotaur.Source.model;
 
 public class LevelRandomizer(DungeonGrid dungeonGrid, GameDb db)
 {
+  // +/- share of HP each placed enemy varies by
+  private const float EnemyHpSpread = 0.15f;
+
   private RandomNumberGenerator _rng = new();
 
   public void BuildLevel(LevelInfo levelInfo)
@@ -236,7 +239,7 @@ public class LevelRandomizer(DungeonGrid dungeonGrid, GameDb db)
 
       var target = TakeRandom(cells);
       var monster = sorted[n % sorted.Count];
-      dungeonGrid.Cell(target.X, target.Y).Enemy = new EnemyState(monster);
+      dungeonGrid.Cell(target.X, target.Y).Enemy = new EnemyState(monster, _rng.RandfRange(1 - EnemyHpSpread, 1 + EnemyHpSpread));
     }
   }
 
@@ -254,14 +257,15 @@ public class LevelRandomizer(DungeonGrid dungeonGrid, GameDb db)
   {
     if (cells.Count == 0) return;
 
-    var keys = db.Items.Where(i => i.ItemType == ItemType.Key && !info.HasItem(i)).ToList();
+    // key colours appear at the same depth as containers of that colour
+    var keys = db.Items.Where(i => i.ItemType == ItemType.Key && i.MinDepth <= info.Depth).ToList();
     if (keys.Count == 0)
     {
       GD.Print("Warning no 'key' items found for level ", info);
       return;
     }
 
-    var c = ChooseRandom(cells);
+    var c = TakeRandom(cells);
     dungeonGrid.Cell(c.X, c.Y).ItemInfo = ChooseRandom(keys);
   }
 
@@ -270,13 +274,14 @@ public class LevelRandomizer(DungeonGrid dungeonGrid, GameDb db)
     HashSet<string> names = ["small_bag"];
     switch (info.Depth)
     {
+      case 1: break;
       case 2 or 3 or 4: names.Add("bag"); break;
       case 5: names.Add("box"); break;
       case 6: names.Add("pack"); break;
       default: names.Add("chest"); break;
     }
 
-    var items = db.Items.Where(i => i.ItemType == ItemType.Container && names.Contains(i.Name)).ToList();
+    var items = db.Items.Where(i => i.ItemType == ItemType.Container && names.Contains(i.Name) && i.MinDepth <= info.Depth).ToList();
 
     foreach (var unused in GD.Range(num))
     {
@@ -300,28 +305,23 @@ public class LevelRandomizer(DungeonGrid dungeonGrid, GameDb db)
       }
   }
 
+  // food and quivers on each level, 1..MaxSupplies of each
+  private const int MaxSupplies = 2;
+
   private void AddOther(List<MazeCell> cells)
   {
-    var food = db.FindItem("food");
-    var foodCount = _rng.RandiRange(1, 3);
-    foreach (var unused in GD.Range(foodCount))
-      if (cells.Count > 0)
-      {
-        var c = TakeRandom(cells);
-        dungeonGrid.Cell(c.X, c.Y).ItemInfo = food;
-      }
-      else
-      {
-        return;
-      }
+    AddSupplies(db.FindItem("food"), cells);
+    AddSupplies(db.FindItem("quiver"), cells);
+  }
 
-    var quiver = db.FindItem("quiver");
-    foreach (var unused in GD.Range(_rng.RandiRange(1, 3)))
+  private void AddSupplies(ItemInfo item, List<MazeCell> cells)
+  {
+    foreach (var unused in GD.Range(_rng.RandiRange(1, MaxSupplies)))
     {
       if (cells.Count == 0) return;
 
       var c = TakeRandom(cells);
-      dungeonGrid.Cell(c.X, c.Y).ItemInfo = quiver;
+      dungeonGrid.Cell(c.X, c.Y).ItemInfo = item;
     }
   }
 

@@ -11,8 +11,8 @@
 [ext_resource type="Script" uid="uid://cey2mgaomcpu2" path="res://Source/views/Player.cs" id="9_6ut8u"]
 [ext_resource type="Texture2D" uid="uid://d06ijpp0sgcwv" path="res://data/items/item_sheet.png" id="10"]
 [ext_resource type="Script" uid="uid://bxnabatjy3iaf" path="res://Source/control/PlayerController.cs" id="10_jtqey"]
-[ext_resource type="Script" uid="uid://bjnxof83kbja4" path="res://Source/control/ViewController.cs" id="11_viewc"]
 [ext_resource type="PackedScene" uid="uid://4rjyss6wu3fy" path="res://data/debug/debug.tscn" id="11"]
+[ext_resource type="Script" uid="uid://bjnxof83kbja4" path="res://Source/control/ViewController.cs" id="11_viewc"]
 [ext_resource type="Script" uid="uid://drif34kaoqm1n" path="res://Source/control/LevelBuilder.cs" id="14_6ut8u"]
 [ext_resource type="Environment" uid="uid://7fdxmqhwueqc" path="res://data/game_env.tres" id="16"]
 [ext_resource type="PackedScene" uid="uid://mae22grjwobt" path="res://data/hud/hud.tscn" id="17"]
@@ -277,7 +277,7 @@ _hud = NodePath("../../Player/Camera3D/HUD")
 _player = NodePath("../../Player")
 _mainGame = NodePath("../..")
 
-[node name="ViewController" type="Node" parent="Controller" node_paths=PackedStringArray("_gameModel", "_dungeon", "_player", "_hud", "_mapView")]
+[node name="ViewController" type="Node" parent="Controller" unique_id=938860934 node_paths=PackedStringArray("_gameModel", "_dungeon", "_player", "_hud", "_mapView")]
 script = ExtResource("11_viewc")
 _gameModel = NodePath("../../GameModel")
 _dungeon = NodePath("../../Dungeon")

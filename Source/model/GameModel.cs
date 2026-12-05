@@ -220,42 +220,14 @@ public partial class GameModel : Node
     LevelChanged?.Invoke();
   }
 
-  // vary amount by +/- percent
-  private int VaryAmount(int amount, int percent)
-  {
-    float variance = amount * (percent / 100f);
-    return Mathf.RoundToInt(amount - variance + (float)GD.RandRange(0, 2 * variance));
-  }
-
-  // TEMP: scales enemy damage down for playtesting until the stats rework,
-  // the mirror of the x4 on player damage in EnemyState.Damage
-  private const int EnemyDamageDivisor = 4;
-
-  // armor blocks that percent of the damage
-  private int ApplyArmor(int damage, int armor)
-  {
-    var prot = (int)(damage * armor / 100f);
-    if (prot == 0) return damage;
-    prot = VaryAmount(prot, 15);
-    return Mathf.Max(damage - prot, 1);
-  }
-
-
+  // war weapons hurt health through war armor, magic weapons mind through mind armor
   public void DamagePlayer(ItemInfo item)
   {
-    int maxDamage = Mathf.Max(item.Stat1 / EnemyDamageDivisor, 1);
-    int damage = Skill switch
-    {
-      1 => VaryAmount(maxDamage, 5),
-      2 => VaryAmount(maxDamage, 10),
-      3 => VaryAmount(maxDamage, 15),
-      _ => VaryAmount(maxDamage, 20)
-    };
-    int warAmount = ApplyArmor(damage, PlayerData.WarArmor);
-    int mindAmount = ApplyArmor(damage, PlayerData.MindArmor);
-    if (item.IsWar) PlayerData.Health = Mathf.Clamp(PlayerData.Health - warAmount, 0, PlayerData.HealthMax);
-
-    if (item.IsMagic) PlayerData.Mind = Mathf.Clamp(PlayerData.Mind - mindAmount, 0, PlayerData.MindMax);
+    var scale = DamageFormula.SkillScale(Skill);
+    if (item.IsWar)
+      PlayerData.Health = Mathf.Clamp(PlayerData.Health - DamageFormula.Hit(item, PlayerData.WarArmor, scale), 0, PlayerData.HealthMax);
+    if (item.IsMagic)
+      PlayerData.Mind = Mathf.Clamp(PlayerData.Mind - DamageFormula.Hit(item, PlayerData.MindArmor, scale), 0, PlayerData.MindMax);
   }
 
   public void NextLevel()
@@ -288,7 +260,8 @@ public partial class GameModel : Node
       _ => GD.Randi() % 2 == 0
     };
     var name = useWar ? enemyInfo.WarWeapon ?? enemyInfo.MagicWeapon : enemyInfo.MagicWeapon ?? enemyInfo.WarWeapon;
-    return GameDb.FindWeapon(name, enemyInfo.WeaponTier);
+    var tier = enemyInfo == GameDb.Minotaur ? GameDb.MinotaurTiers[Skill - 1] : enemyInfo.WeaponTier;
+    return GameDb.FindWeapon(name, tier);
   }
 
 
