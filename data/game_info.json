@@ -27,10 +27,13 @@
 		"quiver" : [3,1],
 		"shield" : [5,1],
 		"helmet" : [7,1],
+		"hauberk": [2,5],
+		"gloves": [3,4],
 		"bow" : [0,2],
 		"crossbow" : [2,2],
 		"axe" : [4,2],
 		"dagger" : [6,2],
+		"dart" : [7,4],
 		"tome" : [0,3],
 		"book" : [1,3],
 		"scroll" : [3,3],
@@ -41,6 +44,7 @@
 		"small_fireball" : [2,4],
 		"wand" : [4,4],
 		"staff" : [6,4],
+		"small_ring" : [7,0],
 		"ring" : [1,5],
 		"small_bag" : [3,5],
 		"bag" : [5,5],
@@ -134,21 +138,27 @@
 			"bow": { "type": "war", "power": [6,9,15,21,27,33], "ammo": "arrows", "projectile": "arrow", "break_chance": 30 },
 			"crossbow": { "type": "war", "power": [18,24,30,36,42,99], "ammo": "arrows", "projectile": "arrow", "break_chance": 30 },
 			"dagger": { "type": "war", "power": [9,15,21,30,42,57], "single_use": true, "spin": true },
-			"spear": { "type": "war", "power": [21,27,33,42,57,75], "single_use": true },
-			"large_spear": { "type": "war", "power": [27,33,45,69,84,99], "icon": "spear", "single_use": true },
-			"axe": { "type": "war", "power": [15,21,27,36,57,66], "single_use": true, "spin": true },
+			"dart": { "type": "war", "power": [21,27,33,42,57,75], "single_use": true },
+			"spear": { "type": "war", "power": [27,33,45,69,84,99], "single_use": true },
+			"axe": { "type": "war", "power": [15,21,27,36,51,66], "single_use": true, "spin": true },
 			"scroll": { "type": "magic", "power": [3,5,9,13,17,21], "projectile": "fireball", "sound": "lightning", "break_chance": 25 },
-			"book": { "type": "magic", "power": [11,15,19,23,27,65], "projectile": "small_lightning", "sound": "lightning", "break_chance": 25 },
+			"book": { "type": "magic", "power": [13,15,19,23,27,65], "projectile": "small_lightning", "sound": "lightning", "break_chance": 25 },
 			"wand": { "type": "magic", "power": [9,13,17,23,33,43], "projectile": "small_lightning", "sound": "lightning", "break_chance": 25 },
 			"staff": { "type": "magic", "power": [17,21,29,45,55,65], "projectile": "small_lightning", "sound": "lightning", "break_chance": 25 },
-			"small_fireball": { "type": "magic", "power": [5,9,13,23,33,39], "sound": "fireball", "single_use": true },
-			"large_fireball": { "type": "magic", "power": [13,17,25,33,39,48], "icon": "fireball", "sound": "fireball", "single_use": true }
+			"small_fireball": { "type": "magic", "power": [5,9,13,19,27,37], "sound": "fireball", "single_use": true },
+			"large_fireball": { "type": "magic", "power": [13,17,21,27,37,49], "icon": "fireball", "sound": "fireball", "single_use": true }
 		},
 		"armor":{
-			"small_shield": [6,12,18,24,30,36] ,
-			"helmet": [5,10,15,20,25,30],
-			"breastplate": [10,17,24,31,38,45],    
-			"shield": [8,16,24,32,40,48]
+			"small_shield": [[5,0],[8,1],[11,1],[14,1],[17,2],[20,2]],
+			"shield": [[10,1],[14,1],[18,2],[22,2],[26,3],[30,3]],
+			"gloves": [[1,0],[2,0],[3,0],[5,0],[7,0],[9,1]],
+			"helmet": [[2,0],[4,0],[6,0],[9,1],[12,1],[15,1]],
+			"hauberk": [[2,0],[4,0],[6,0],[9,1],[12,1],[15,1]],
+			"breastplate": [[10,1],[14,1],[18,2],[22,2],[26,3],[30,3]]
+		},
+		"rings":{
+			"small_ring": [[2,5],[5,10],[7,15],[10,20],[12,25],[15,30]],
+			"ring": [[4,8],[8,16],[9,19],[13,26],[16,33],[20,40]]
 		},
 		"containers":{
 			"small_bag": { "value": 1, "needs_key": false },
@@ -170,11 +180,6 @@
 			"Orange": 2,
 			"Blue":3
 		},
-		"amulets":{
-			"Blue": 1,
-			"Pink": 2,
-			"Purple": 3
-		},    
 		"specials":{
 			"quiver": { "icon": "quiver", "min_level": 1, "color": "Tan", "use": "arrows", "amount": 6 },
 			"food": { "icon": "food", "min_level": 1, "color": "Tan", "use": "food", "amount": 6 },

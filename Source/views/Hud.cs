@@ -13,7 +13,8 @@ namespace minotaur.Source.views;
 public partial class Hud : Node2D
 {
   private readonly Dictionary<int, PackSlot> _packSlots = new();
-  private Sprite2D _amuletSprite;
+  private Sprite2D _hauberkSprite;
+  private Sprite2D _glovesSprite;
   private Sprite2D _ringSprite;
   private Label _armorDisplay;
   private Label _arrowsDisplay;
@@ -57,7 +58,8 @@ public partial class Hud : Node2D
 
     _helmetSprite = GetNode<Sprite2D>("ArmorItems/HelmetSprite");
     _breastPlateSprite = GetNode<Sprite2D>("ArmorItems/BreastplateSprite");
-    _amuletSprite = GetNode<Sprite2D>("ArmorItems/AmuletSprite");
+    _hauberkSprite = GetNode<Sprite2D>("ArmorItems/HauberkSprite");
+    _glovesSprite = GetNode<Sprite2D>("ArmorItems/GlovesSprite");
     _ringSprite = GetNode<Sprite2D>("ArmorItems/RingSprite");
 
     foreach (var node in GetNode("Pack").GetChildren())
@@ -115,7 +117,8 @@ public partial class Hud : Node2D
     Assign(_atFeetSprite, _gameModel.ItemAtFeet);
     Assign(_helmetSprite, PlayerData.GetArmor(ArmorSlot.Helmet));
     Assign(_breastPlateSprite, PlayerData.GetArmor(ArmorSlot.Breastplate));
-    Assign(_amuletSprite, PlayerData.GetArmor(ArmorSlot.Amulet));
+    Assign(_hauberkSprite, PlayerData.GetArmor(ArmorSlot.Hauberk));
+    Assign(_glovesSprite, PlayerData.GetArmor(ArmorSlot.Gloves));
     Assign(_ringSprite, PlayerData.GetArmor(ArmorSlot.Ring));
     foreach (var slot in _packSlots.Values)
     {

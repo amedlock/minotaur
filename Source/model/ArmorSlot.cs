@@ -6,6 +6,7 @@ public enum ArmorSlot
   None,
   Helmet,
   Breastplate,
-  Amulet,
+  Hauberk,
+  Gloves,
   Ring
 }

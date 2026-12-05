@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 
 #endregion
@@ -75,16 +76,32 @@ public class PlayerData
     set => SetStat(ref _mindMax, Mathf.Min(value, MindCap));
   }
 
-  // helmet, breastplate and a shield in the left hand protect against war weapons
-  public int WarArmor =>
-    Mathf.Min(ArmorRating(ArmorSlot.Helmet) + ArmorRating(ArmorSlot.Breastplate) + ShieldRating, WarArmorCap);
+  // every worn piece and a shield in the left hand has a war (Stat1) and a spiritual (Stat2) rating
+  public int WarArmor => Mathf.Min(Protection().Sum(i => i.Stat1), WarArmorCap);
 
-  // amulet and ring protect against magic weapons
-  public int MindArmor => Mathf.Min(ArmorRating(ArmorSlot.Amulet) + ArmorRating(ArmorSlot.Ring), MindArmorCap);
+  public int MindArmor => Mathf.Min(Protection().Sum(i => i.Stat2) + SynergyBonus(), MindArmorCap);
 
-  private int ShieldRating => LeftHand is { ItemType: ItemType.Shield } ? LeftHand.Stat1 : 0;
+  // the worn pieces and a left-hand shield
+  private IEnumerable<ItemInfo> Protection()
+  {
+    var held = LeftHand is { ItemType: ItemType.Shield } ? LeftHand : null;
+    return _armor.Append(held).Where(i => i != null);
+  }
 
-  private int ArmorRating(ArmorSlot slot) => GetArmor(slot)?.Stat1 ?? 0;
+  // wearing several armor pieces (not the ring) adds spiritual protection
+  private int SynergyBonus()
+  {
+    var pieces = Protection().Count(i => i.Slot != ArmorSlot.Ring);
+    return pieces switch
+    {
+      >= 4 => 2,
+      >= 2 => 1,
+      _ => 0
+    };
+  }
+
+  // armor is better for war protection, a ring for spiritual
+  private static int Rating(ItemInfo item) => item.Slot == ArmorSlot.Ring ? item.Stat2 : item.Stat1;
 
   public int WarExp;
   public int MagicExp;
@@ -166,7 +183,7 @@ public class PlayerData
     if (item.Slot == ArmorSlot.None) return false;
 
     var worn = GetArmor(item.Slot);
-    if (worn != null && worn.Stat1 >= item.Stat1) return false;
+    if (worn != null && Rating(worn) >= Rating(item)) return false;
 
     _armor[(int)item.Slot] = item;
     InventoryChanged?.Invoke();

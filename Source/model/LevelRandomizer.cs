@@ -346,15 +346,14 @@ public class LevelRandomizer(DungeonGrid dungeonGrid, GameDb db)
     }
   }
 
-  private void AddAmulets(List<MazeCell> cells)
+  private void AddRings(LevelInfo info, List<MazeCell> cells)
   {
-    var amulets = db.Items.Where(i => i.Slot == ArmorSlot.Amulet).ToList();
-    foreach (var n in GD.Range(_rng.RandiRange(0, 3)))
+    var rings = db.FindRings(info);
+    foreach (var n in GD.Range(_rng.RandiRange(0, 1)))
     {
-      if (cells.Count == 0 || amulets.Count == 0) break;
+      if (cells.Count == 0 || rings.Count == 0) break;
 
-      var c = TakeRandom(cells);
-      c.ItemInfo = TakeRandom(amulets);
+      TakeRandom(cells).ItemInfo = TakeRandom(rings);
     }
   }
 
@@ -367,6 +366,6 @@ public class LevelRandomizer(DungeonGrid dungeonGrid, GameDb db)
     AddKey(info, cells);
     AddOther(cells);
     AddWeapons(weapons, armor, info, cells);
-    AddAmulets(cells);
+    AddRings(info, cells);
   }
 }
