@@ -55,13 +55,17 @@ public class GameDb
   }
 
 
+  // armor and shields are found on war and mixed levels
   public List<ItemInfo> FindArmor(LevelInfo info)
   {
+    if (info.LevelType == LevelType.Magic) return [];
     return Items.Where(i => i.ItemType == ItemType.Armor && i.MinDepth <= info.Depth).ToList();
   }
 
+  // rings are found on spiritual and mixed levels
   public List<ItemInfo> FindRings(LevelInfo info)
   {
+    if (info.LevelType == LevelType.War) return [];
     return Items.Where(i => i.Slot == ArmorSlot.Ring && i.MinDepth <= info.Depth).ToList();
   }
 
