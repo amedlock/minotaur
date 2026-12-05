@@ -219,8 +219,9 @@ public class GameDb
   {
     LoadSpecials((Dictionary)items["specials"]);
     LoadWeapons((Dictionary)items["weapons"]);
-    LoadArmor((Dictionary)items["armor"], WarColors);
-    LoadArmor((Dictionary)items["rings"], MagicColors, ArmorSlot.Ring);
+    var firstLevels = (Dictionary)items["armor_min_level"];
+    LoadArmor((Dictionary)items["armor"], WarColors, firstLevels);
+    LoadArmor((Dictionary)items["rings"], MagicColors, firstLevels, ArmorSlot.Ring);
     LoadKeyItems((Dictionary)items["keys"], _icons["key"], ItemType.Key, "key");
     LoadContainers((Dictionary)items["containers"], (Dictionary)items["keys"]);
     LoadMoney((Dictionary)items["money"]);
@@ -292,7 +293,8 @@ public class GameDb
   }
 
   // one item for each colour, "helmet": [[war, spiritual], ...]; slot is taken from the name unless given
-  private void LoadArmor(Dictionary data, List<string> colorNames, ArmorSlot? slotOf = null)
+  // firstLevels: the depth of a piece's first colour by name (default 1), each later colour 2 levels deeper
+  private void LoadArmor(Dictionary data, List<string> colorNames, Dictionary firstLevels, ArmorSlot? slotOf = null)
   {
     foreach (var pair in data)
     {
@@ -303,7 +305,7 @@ public class GameDb
       foreach (var value in (Array)pair.Value)
       {
         var rating = (Array)value;
-        var minLvl = n * 2 + 1;
+        var minLvl = n * 2 + Math.Max(Number(firstLevels, name), 1);
         var item = AddItem(name, itemType, _icons[name], _colors[colorNames[n]], minLvl, (int)rating[0], (int)rating[1]);
         item.Slot = slot;
         n += 1;

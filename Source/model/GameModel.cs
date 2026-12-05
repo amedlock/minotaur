@@ -224,10 +224,8 @@ public partial class GameModel : Node
   public void DamagePlayer(ItemInfo item)
   {
     var scale = DamageFormula.SkillScale(Skill);
-    if (item.IsWar)
-      PlayerData.Health = Mathf.Clamp(PlayerData.Health - DamageFormula.Hit(item, PlayerData.WarArmor, scale), 0, PlayerData.HealthMax);
-    if (item.IsMagic)
-      PlayerData.Mind = Mathf.Clamp(PlayerData.Mind - DamageFormula.Hit(item, PlayerData.MindArmor, scale), 0, PlayerData.MindMax);
+    if (item.IsWar) PlayerData.HurtHealth(DamageFormula.Hit(item, PlayerData.WarArmor, scale));
+    if (item.IsMagic) PlayerData.HurtMind(DamageFormula.Hit(item, PlayerData.MindArmor, scale));
   }
 
   public void NextLevel()

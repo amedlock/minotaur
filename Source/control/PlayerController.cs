@@ -176,26 +176,13 @@ public partial class PlayerController : Node
   }
 
 
-  // experience needed for +1 max health / mind; doubled to halve growth until Tier 3 revisits it
-  private const int WarExpPerHealth = 8;
-  private const int MagicExpPerMind = 10;
-
+  // after a fight: heal with food and spend experience; no food, no rest (no healing, no growth)
+  // resting again waits for the next fight unless wounds are left
   public void Rest()
   {
-    if (_playerData.Food < 1 || !_playerData.NeedsRest) return;
-
-    if (_playerData.Health == _playerData.HealthMax && _playerData.Mind == _playerData.MindMax)
-    {
-      return;
-    }
-
-    int hpGain = _playerData.WarExp / WarExpPerHealth;
-    int mindGain = _playerData.MagicExp / MagicExpPerMind;
-    _playerData.WarExp %= WarExpPerHealth;
-    _playerData.MagicExp %= MagicExpPerMind;
-    _playerData.HealthMax += hpGain;
-    _playerData.MindMax += mindGain;
-    if (_playerData.Rest()) _playerData.NeedsRest = false;
+    if (!_playerData.NeedsRest || _playerData.Food < 1) return;
+    _playerData.Rest();
+    _playerData.NeedsRest = _playerData.IsHurt;
   }
 
 
@@ -357,26 +344,8 @@ public partial class PlayerController : Node
 
   public void WonCombat(EnemyInfo enemy)
   {
-    Killed(enemy);
+    _playerData.Killed(enemy);
     _playerData.NeedsRest = true;
     _gameModel.PlayerState = PlayerState.Idle;
-  }
-
-  // experience comes from the enemy's hit points, Rest turns it into max health and mind
-  private void Killed(EnemyInfo enemy)
-  {
-    switch (enemy.Type)
-    {
-      case EnemyType.War:
-        _playerData.WarExp += enemy.WarHp;
-        break;
-      case EnemyType.Magic:
-        _playerData.MagicExp += enemy.MindHp;
-        break;
-      case EnemyType.Both:
-        _playerData.WarExp += enemy.WarHp * 2 / 3;
-        _playerData.MagicExp += enemy.MindHp * 2 / 3;
-        break;
-    }
   }
 }

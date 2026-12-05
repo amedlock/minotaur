@@ -230,20 +230,67 @@ public class PlayerData
   private const int FoodHealth = 5;
   private const int FoodMind = 2;
 
-  // spends the food needed to fill health and mind, up to the food held; false if nothing healed
-  public bool Rest()
+  // experience: each +1 to a max costs max / ExpCostDivisor (rounded up), a kill gives this share of its HP
+  private const int ExpCostDivisor = 5;
+  private const float KillExpShare = 0.25f;
+
+  public bool IsHurt => Health < HealthMax || Mind < MindMax;
+
+  // heals with food, then spends experience on max health and mind
+  public void Rest()
+  {
+    Heal();
+    while (HealthMax < HealthCap && WarExp >= ExpCost(HealthMax))
+    {
+      WarExp -= ExpCost(HealthMax);
+      HealthMax += 1;
+      Health += 1;
+    }
+
+    while (MindMax < MindCap && MagicExp >= ExpCost(MindMax))
+    {
+      MagicExp -= ExpCost(MindMax);
+      MindMax += 1;
+      Mind += 1;
+    }
+  }
+
+  private static int ExpCost(int max) => Mathf.CeilToInt(max / (float)ExpCostDivisor);
+
+  // spends the food needed to fill health and mind, up to the food held
+  private void Heal()
   {
     int missingHealth = HealthMax - Health;
     int missingMind = MindMax - Mind;
     int needed = Mathf.Max(Mathf.CeilToInt(missingHealth / (float)FoodHealth),
       Mathf.CeilToInt(missingMind / (float)FoodMind));
     int units = Mathf.Min(needed, Food);
-    if (units <= 0) return false;
+    if (units <= 0) return;
 
     Food -= units;
     Health += Mathf.Min(missingHealth, units * FoodHealth);
     Mind += Mathf.Min(missingMind, units * FoodMind);
-    return true;
+  }
+
+  // damage after armor; what is taken (not the overkill) becomes experience
+  public void HurtHealth(int amount)
+  {
+    var taken = Mathf.Clamp(amount, 0, Health);
+    Health -= taken;
+    WarExp += taken;
+  }
+
+  public void HurtMind(int amount)
+  {
+    var taken = Mathf.Clamp(amount, 0, Mind);
+    Mind -= taken;
+    MagicExp += taken;
+  }
+
+  public void Killed(EnemyInfo enemy)
+  {
+    WarExp += Mathf.RoundToInt(enemy.WarHp * KillExpShare);
+    MagicExp += Mathf.RoundToInt(enemy.MindHp * KillExpShare);
   }
 
   // use is what the special item gives, "arrows" or "food"
