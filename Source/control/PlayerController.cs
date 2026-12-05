@@ -176,6 +176,10 @@ public partial class PlayerController : Node
   }
 
 
+  // experience needed for +1 max health / mind; doubled to halve growth until Tier 3 revisits it
+  private const int WarExpPerHealth = 8;
+  private const int MagicExpPerMind = 10;
+
   public void Rest()
   {
     if (_playerData.Food < 1 || !_playerData.NeedsRest) return;
@@ -185,10 +189,10 @@ public partial class PlayerController : Node
       return;
     }
 
-    int hpGain = Mathf.FloorToInt(_playerData.WarExp / 4.0);
-    int mindGain = Mathf.FloorToInt(_playerData.MagicExp / 5.0);
-    _playerData.WarExp = _playerData.WarExp % 4;
-    _playerData.MagicExp = _playerData.MagicExp % 5;
+    int hpGain = _playerData.WarExp / WarExpPerHealth;
+    int mindGain = _playerData.MagicExp / MagicExpPerMind;
+    _playerData.WarExp %= WarExpPerHealth;
+    _playerData.MagicExp %= MagicExpPerMind;
     _playerData.HealthMax += hpGain;
     _playerData.MindMax += mindGain;
     if (_playerData.Rest()) _playerData.NeedsRest = false;
