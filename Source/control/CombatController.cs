@@ -274,6 +274,8 @@ public partial class CombatController : Node
 
   private void EnemyFire()
   {
+    _enemyItem = _gameModel.FindWeapon(_enemy.Info);
+    if (_enemyItem == null) return;
     _enemyWeapon.RegionRect = _enemyItem.Image;
     _enemyWeapon.Modulate = _enemyItem.Color;
     var fx = GetSoundFx(_enemyItem);

@@ -33,6 +33,7 @@ public class PlayerData
 
   private ItemInfo _leftHand;
   private ItemInfo _rightHand;
+  private ItemInfo _key;
 
   public int Arrows
   {
@@ -124,6 +125,13 @@ public class PlayerData
 
   public bool NeedsRest;
 
+  // the best key found, opens locked containers of its colour and below
+  public ItemInfo Key
+  {
+    get => _key;
+    private set => SetItem(ref _key, value);
+  }
+
   // damage of the weapon in the right hand
   public int WarDamage => RightHand is { IsWar: true } ? RightHand.Stat1 : 0;
   public int MindDamage => RightHand is { IsMagic: true } ? RightHand.Stat1 : 0;
@@ -155,6 +163,7 @@ public class PlayerData
     }
 
     System.Array.Clear(_armor);
+    _key = null;
 
     InventoryChanged?.Invoke();
   }
@@ -187,6 +196,14 @@ public class PlayerData
 
     _armor[(int)item.Slot] = item;
     InventoryChanged?.Invoke();
+    return true;
+  }
+
+  // keeps the key if it is better than the one held, false if it was not taken
+  public bool TakeKey(ItemInfo key)
+  {
+    if (Key != null && Key.Stat1 >= key.Stat1) return false;
+    Key = key;
     return true;
   }
 

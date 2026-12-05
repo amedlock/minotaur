@@ -185,18 +185,13 @@ public partial class PlayerController : Node
       return;
     }
 
-    _playerData.NeedsRest = false;
     int hpGain = Mathf.FloorToInt(_playerData.WarExp / 4.0);
     int mindGain = Mathf.FloorToInt(_playerData.MagicExp / 5.0);
     _playerData.WarExp = _playerData.WarExp % 4;
     _playerData.MagicExp = _playerData.MagicExp % 5;
     _playerData.HealthMax += hpGain;
     _playerData.MindMax += mindGain;
-    _playerData.Health = Mathf.Min(_playerData.Health + Mathf.FloorToInt(_playerData.HealthMax * 2.0 / 3.0),
-      _playerData.HealthMax);
-    _playerData.Mind = Mathf.Min(_playerData.Mind + Mathf.FloorToInt(_playerData.MindMax * 2.0 / 3.0),
-      _playerData.MindMax);
-    _playerData.Food -= 1;
+    if (_gameModel.Rest()) _playerData.NeedsRest = false;
   }
 
 
@@ -237,8 +232,8 @@ public partial class PlayerController : Node
   {
     if (container.NeedsKey)
     {
-      var rh = _playerData.RightHand;
-      if (rh is { ItemType: ItemType.Key } && rh.Stat1 >= container.Stat1)
+      // keys are 1 (tan) to 3 (blue), container locks 0 (tan) to 2 (blue)
+      if (_playerData.Key != null && _playerData.Key.Stat1 > container.Stat1)
       {
         _gameModel.SetItem(cell.Coord, _gameModel.ChooseTreasure(container));
       }
@@ -279,8 +274,8 @@ public partial class PlayerController : Node
   {
     if (!CanUseFeet) return;
 
-    // ladders, treasure and supplies can't be carried in a hand
-    if (_gameModel.ItemAtFeet is { ItemType: ItemType.Special })
+    // ladders, treasure, supplies and keys can't be carried in a hand
+    if (_gameModel.ItemAtFeet is { ItemType: ItemType.Special or ItemType.Key })
     {
       return;
     }
@@ -346,6 +341,10 @@ public partial class PlayerController : Node
         if (_playerData.WearArmor(itemInfo)) RemoveItem();
         return;
 
+      case ItemType.Key:
+        if (_playerData.TakeKey(itemInfo)) RemoveItem();
+        return;
+
       default:
         (_playerData.RightHand, _gameModel.ItemAtFeet) = (_gameModel.ItemAtFeet, _playerData.RightHand);
         return;
@@ -370,30 +369,21 @@ public partial class PlayerController : Node
     _gameModel.PlayerState = PlayerState.Idle;
   }
 
+  // experience comes from the enemy's hit points, Rest turns it into max health and mind
   private void Killed(EnemyInfo enemy)
   {
-    // switch (enemy.Info.Type)
-    // {
-    //   case EnemyType.War:
-    //     WarExp += enemy.Info.WarHp;
-    //     break;
-    //   case EnemyType.Magic:
-    //     MagicExp += enemy.Info.MindHp;
-    //     break;
-    //   case EnemyType.Both:
-    //     WarExp += (enemy.Info.WarHp * 2 ) / 3;
-    //     MagicExp += (enemy.Info.MindHp * 2 ) / 3;
-    //     break;
-    // }
-
-    // if (enemy.Info.Name == "minotaur")
-    // {
-    //   _dungeon.AddFinal(enemy);
-    // }
-
-    // if (IsDead)
-    // {
-    //   _dungeon.Game.GameOver();
-    // }
+    switch (enemy.Type)
+    {
+      case EnemyType.War:
+        _playerData.WarExp += enemy.WarHp;
+        break;
+      case EnemyType.Magic:
+        _playerData.MagicExp += enemy.MindHp;
+        break;
+      case EnemyType.Both:
+        _playerData.WarExp += enemy.WarHp * 2 / 3;
+        _playerData.MagicExp += enemy.MindHp * 2 / 3;
+        break;
+    }
   }
 }

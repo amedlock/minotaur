@@ -12,10 +12,14 @@ public class EnemyInfo
   public int WarHp;
   public int MindHp;
   public int Armor;
-  public int WeaponLevel;
   public int MinDepth;
   public string Name;
-  public string Weapon;
+  // weapons by name, a mixed enemy has both, the others one
+  public string WarWeapon;
+  public string MagicWeapon;
+
+  // colour index into the weapon's tiers
+  public int WeaponTier;
   public EnemyType Type;
   public int MaxDepth;
   public Color Color;

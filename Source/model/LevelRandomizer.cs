@@ -245,8 +245,7 @@ public class LevelRandomizer(DungeonGrid dungeonGrid, GameDb db)
     if (currentLevel.HasMinotaur)
     {
       var cell = TakeRandom(cells);
-      var minotaur = db.FindEnemy("Minotaur");
-      cell.Enemy = minotaur == null ? null : new EnemyState(minotaur);
+      cell.Enemy = new EnemyState(db.Minotaur);
     }
   }
 

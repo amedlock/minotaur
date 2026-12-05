@@ -95,11 +95,14 @@ public partial class GameModel : Node
     ItemChanged?.Invoke(coord);
   }
 
+  // the minotaur leaves the treasure behind
   public void KillEnemy(MazeCell cell)
   {
     if (cell?.Enemy == null) return;
+    var info = cell.Enemy.Info;
     cell.Enemy = null;
     EnemyKilled?.Invoke(cell.Coord);
+    if (info == GameDb.Minotaur) SetItem(cell.Coord, GameDb.FindItem("treasure"));
   }
 
   // Levels is indexed from 0, depth starts at 1
@@ -275,8 +278,40 @@ public partial class GameModel : Node
     return GameDb.FindItem("coins");
   }
 
+  // the weapon for the enemy's next shot: a mixed enemy uses the one that suits the level,
+  // and picks at random on a mixed level
   public ItemInfo FindWeapon(EnemyInfo enemyInfo)
   {
-    return GameDb.FindWeapon(enemyInfo.Weapon, enemyInfo.Power, Depth);
+    var useWar = CurrentLevel.LevelType switch
+    {
+      LevelType.War => true,
+      LevelType.Magic => false,
+      _ => GD.Randi() % 2 == 0
+    };
+    var name = useWar ? enemyInfo.WarWeapon ?? enemyInfo.MagicWeapon : enemyInfo.MagicWeapon ?? enemyInfo.WarWeapon;
+    return GameDb.FindWeapon(name, enemyInfo.WeaponTier);
+  }
+
+  // food restores this many points each, fewer on harder skills
+  private float PointsPerFood => Skill switch
+  {
+    1 or 2 => 2f,
+    3 => 1f,
+    _ => 0.5f
+  };
+
+  // heals missing health then mind, spending whole food units; false if nothing could be healed
+  public bool Rest()
+  {
+    var p = PlayerData;
+    int missing = p.HealthMax - p.Health + p.MindMax - p.Mind;
+    int healed = Mathf.Min(missing, Mathf.FloorToInt(p.Food * PointsPerFood));
+    if (healed <= 0) return false;
+
+    p.Food -= Mathf.CeilToInt(healed / PointsPerFood);
+    int toHealth = Mathf.Min(healed, p.HealthMax - p.Health);
+    p.Health += toHealth;
+    p.Mind += healed - toHealth;
+    return true;
   }
 }

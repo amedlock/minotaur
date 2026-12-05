@@ -12,12 +12,14 @@ public class EnemyState(EnemyInfo info)
 
   public bool IsDead => Health <= 0 || Mind <= 0;
 
+  // war weapons hurt health, magic weapons hurt mind
   public void Damage(ItemInfo item)
   {
     if (item == null) return;
     var dmg = item.Stat1 * 4;
-    var magic = item.Stat2 * 4;
-    Health = Mathf.Max(Health - dmg, 0);
-    Mind = Mathf.Max(Mind - magic, 0);
+    if (item.IsMagic)
+      Mind = Mathf.Max(Mind - dmg, 0);
+    else
+      Health = Mathf.Max(Health - dmg, 0);
   }
 }

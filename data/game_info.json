@@ -96,41 +96,41 @@
   },
   "enemies":{
 		"war":{
-			"skeleton": { "min_level": 1, "war_hp": 6, "mind_hp": 4, "armor": 0, "weapon": "dagger", "weapon_level": 1 },
-			"cloaked_skel": { "min_level": 1, "war_hp": 8, "mind_hp": 5, "armor": 1, "weapon": "axe", "weapon_level": 1 },
-			"ghoul": { "min_level": 1, "war_hp": 7, "mind_hp": 5, "armor": 1, "weapon": "dagger", "weapon_level": 2 },
-			"skeleton_shield": { "min_level": 2, "war_hp": 9, "mind_hp": 6, "armor": 2, "weapon": "axe", "weapon_level": 2 },
-			"dwarf": { "min_level": 2, "war_hp": 15, "mind_hp": 10, "armor": 5, "weapon": "axe", "weapon_level": 3 },
-			"dwarf_shield": { "min_level": 3, "war_hp": 15, "mind_hp": 12, "armor": 6, "weapon": "bow", "weapon_level": 3 },
-			"giant": { "min_level": 3, "war_hp": 25, "mind_hp": 10, "armor": 4, "weapon": "axe", "weapon_level": 3 },
-			"giant_shield": { "min_level": 5, "war_hp": 35, "mind_hp": 19, "armor": 7, "weapon": "axe", "weapon_level": 4 },
-			"knight": { "min_level": 7, "war_hp": 30, "mind_hp": 20, "armor": 9, "weapon": "crossbow", "weapon_level": 3 }
+			"skeleton": { "min_level": 1, "war_hp": 6, "mind_hp": 4, "armor": 0, "war_weapon": "dagger", "weapon_tiers": [0,1,2] },
+			"cloaked_skel": { "min_level": 1, "war_hp": 8, "mind_hp": 5, "armor": 1, "war_weapon": "axe", "weapon_tiers": [0,1,2] },
+			"skeleton_shield": { "min_level": 2, "war_hp": 9, "mind_hp": 6, "armor": 2, "war_weapon": "axe", "weapon_tiers": [1,2,3] },
+			"giant": { "min_level": 3, "war_hp": 25, "mind_hp": 10, "armor": 4, "war_weapon": "dart", "weapon_tiers": [0,2,4] },
+			"giant_shield": { "min_level": 5, "war_hp": 35, "mind_hp": 19, "armor": 7, "war_weapon": "dart", "weapon_tiers": [1,3,5] },
+			"knight": { "min_level": 7, "war_hp": 30, "mind_hp": 20, "armor": 9, "war_weapon": "crossbow", "weapon_tiers": [2,3,4] }
 		},
 		"magic":{
-			"hornet": { "min_level": 1, "war_hp": 5, "mind_hp": 8, "armor": 1, "weapon": "scroll", "weapon_level": 2 },
-			"wasp": { "min_level": 1, "war_hp": 5, "mind_hp": 10, "armor": 2, "weapon": "wand", "weapon_level": 1 },
-			"spider": { "min_level": 1, "war_hp": 8, "mind_hp": 12, "armor": 2, "weapon": "book", "weapon_level": 1 },
-			"scorpion": { "min_level": 2, "war_hp": 9, "mind_hp": 13, "armor": 2, "weapon": "wand", "weapon_level": 2 },
-			"snake": { "min_level": 2, "war_hp": 9, "mind_hp": 16, "armor": 3, "weapon": "book", "weapon_level": 2 },
-			"dwarf_warrior": { "min_level": 3, "war_hp": 15, "mind_hp": 15, "armor": 5, "weapon": "book", "weapon_level": 2 },
-			"giant_frog": { "min_level": 3, "war_hp": 12, "mind_hp": 16, "armor": 2, "weapon": "wand", "weapon_level": 3 },
-			"drake": { "min_level": 4, "war_hp": 15, "mind_hp": 17, "armor": 2, "weapon": "staff", "weapon_level": 1 },
-			"enchantress": { "min_level": 6, "war_hp": 25, "mind_hp": 30, "armor": 4, "weapon": "book", "weapon_level": 3 },
-			"wizard": { "min_level": 8, "war_hp": 25, "mind_hp": 35, "armor": 5, "weapon": "staff", "weapon_level": 2 },
-			"lich": { "min_level": 10, "war_hp": 30, "mind_hp": 50, "armor": 7, "weapon": "staff", "weapon_level": 3 }
+			"hornet": { "min_level": 1, "war_hp": 5, "mind_hp": 8, "armor": 1, "magic_weapon": "scroll", "weapon_tiers": [1,2,3] },
+			"wasp": { "min_level": 1, "war_hp": 5, "mind_hp": 10, "armor": 2, "magic_weapon": "wand", "weapon_tiers": [0,1,2] },
+			"spider": { "min_level": 1, "war_hp": 8, "mind_hp": 12, "armor": 2, "magic_weapon": "book", "weapon_tiers": [0,1,2] },
+			"scorpion": { "min_level": 2, "war_hp": 9, "mind_hp": 13, "armor": 2, "magic_weapon": "wand", "weapon_tiers": [0,1,3] },
+			"snake": { "min_level": 2, "war_hp": 9, "mind_hp": 16, "armor": 3, "magic_weapon": "book", "weapon_tiers": [1,2,3] },
+			"dwarf": { "min_level": 2, "war_hp": 15, "mind_hp": 10, "armor": 5, "magic_weapon": "small_fireball", "weapon_tiers": [1,2,4] },
+			"dwarf_shield": { "min_level": 3, "war_hp": 15, "mind_hp": 12, "armor": 6, "magic_weapon": "small_fireball", "weapon_tiers": [1,3,5] },
+			"dwarf_warrior": { "min_level": 3, "war_hp": 15, "mind_hp": 15, "armor": 5, "magic_weapon": "book", "weapon_tiers": [1,2,3] },
+			"giant_frog": { "min_level": 3, "war_hp": 12, "mind_hp": 16, "armor": 2, "magic_weapon": "wand", "weapon_tiers": [2,3,4] },
+			"drake": { "min_level": 4, "war_hp": 15, "mind_hp": 17, "armor": 2, "magic_weapon": "staff", "weapon_tiers": [0,1,2] },
+			"green_dragon": { "min_level": 5, "war_hp": 28, "mind_hp": 30, "armor": 6, "magic_weapon": "large_fireball", "weapon_tiers": [1,4,5] },
+			"red_dragon": { "min_level": 6, "war_hp": 34, "mind_hp": 40, "armor": 7, "magic_weapon": "large_fireball", "weapon_tiers": [1,4,5] },
+			"enchantress": { "min_level": 6, "war_hp": 25, "mind_hp": 30, "armor": 4, "magic_weapon": "book", "weapon_tiers": [2,3,4] },
+			"wizard": { "min_level": 8, "war_hp": 25, "mind_hp": 35, "armor": 5, "magic_weapon": "staff", "weapon_tiers": [1,2,3] },
+			"lich": { "min_level": 10, "war_hp": 30, "mind_hp": 50, "armor": 7, "magic_weapon": "staff", "weapon_tiers": [2,3,4] }
 		},
 		"both":{
-			"wraith": { "min_level": 1, "war_hp": 14, "mind_hp": 18, "armor": 6, "weapon": "book", "weapon_level": 2 },
-			"wraith_shield": { "min_level": 2, "war_hp": 17, "mind_hp": 22, "armor": 8, "weapon": "wand", "weapon_level": 2 },
-			"golem": { "min_level": 3, "war_hp": 19, "mind_hp": 24, "armor": 4, "weapon": "book", "weapon_level": 2 },
-			"evil_eye": { "min_level": 4, "war_hp": 21, "mind_hp": 26, "armor": 18, "weapon": "book", "weapon_level": 3 },
-			"green_dragon": { "min_level": 5, "war_hp": 28, "mind_hp": 30, "armor": 6, "weapon": "staff", "weapon_level": 1 },
-			"red_dragon": { "min_level": 6, "war_hp": 34, "mind_hp": 40, "armor": 7, "weapon": "staff", "weapon_level": 2 },
-			"vampire": { "min_level": 7, "war_hp": 50, "mind_hp": 45, "armor": 10, "weapon": "staff", "weapon_level": 3 },
-			"undead_dragon": { "min_level": 10, "war_hp": 60, "mind_hp": 60, "armor": 10, "weapon": "staff", "weapon_level": 3 }
+			"ghoul": { "min_level": 1, "war_hp": 7, "mind_hp": 5, "armor": 1, "war_weapon": "axe", "magic_weapon": "wand", "weapon_tiers": [3,4,5] },
+			"wraith": { "min_level": 1, "war_hp": 14, "mind_hp": 18, "armor": 6, "war_weapon": "spear", "magic_weapon": "staff", "weapon_tiers": [0,2,4] },
+			"wraith_shield": { "min_level": 2, "war_hp": 17, "mind_hp": 22, "armor": 8, "war_weapon": "spear", "magic_weapon": "staff", "weapon_tiers": [1,3,5] },
+			"golem": { "min_level": 3, "war_hp": 19, "mind_hp": 24, "armor": 4, "war_weapon": "axe", "magic_weapon": "book", "weapon_tiers": [1,2,3] },
+			"evil_eye": { "min_level": 4, "war_hp": 21, "mind_hp": 26, "armor": 18, "war_weapon": "dagger", "magic_weapon": "book", "weapon_tiers": [2,3,4] },
+			"vampire": { "min_level": 7, "war_hp": 50, "mind_hp": 45, "armor": 10, "war_weapon": "spear", "magic_weapon": "staff", "weapon_tiers": [2,3,4] },
+			"undead_dragon": { "min_level": 10, "war_hp": 60, "mind_hp": 60, "armor": 10, "war_weapon": "spear", "magic_weapon": "staff", "weapon_tiers": [2,3,4] }
 		},
 		"special":{
-			"minotaur":["minotaur", 6, 40, 80, 40, 65]
+			"minotaur": { "min_level": 1, "war_hp": 80, "mind_hp": 65, "armor": 10, "war_weapon": "spear", "magic_weapon": "staff", "weapon_tiers": [3] }
 		}
   },
   "items":{

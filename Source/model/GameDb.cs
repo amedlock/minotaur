@@ -32,6 +32,9 @@ public class GameDb
 
   public List<EnemyInfo> Enemies { get; } = [];
 
+  // the one special enemy, not part of the random placement
+  public EnemyInfo Minotaur { get; private set; }
+
   // sound name to resource path
   public System.Collections.Generic.Dictionary<string, string> Sounds { get; } = new();
 
@@ -109,6 +112,8 @@ public class GameDb
     LoadEnemies(enemies, "war", EnemyType.War);
     LoadEnemies(enemies, "magic", EnemyType.Magic);
     LoadEnemies(enemies, "both", EnemyType.Both);
+    var special = (Dictionary)((Dictionary)enemies["special"])["minotaur"];
+    Minotaur = NewEnemy("minotaur", special, EnemyType.Both, 0, _colors["White"]);
     LoadItems((Dictionary)data["items"]);
   }
 
@@ -173,25 +178,30 @@ public class GameDb
 
       for (var power = 0; power < 3; power++)
       {
-        var minDepth = power * 3 + depth;
-        var maxDepth = minDepth + 5;
-
-        var info = new EnemyInfo();
-        info.Type = enemyType;
-        info.Name = name;
-        info.Color = _colors[colorNames[power]];
-        info.ImageRect = _icons[name];
-        info.Power = power;
-        info.MinDepth = minDepth;
-        info.MaxDepth = maxDepth;
-        info.WarHp = (int)stats["war_hp"];
-        info.MindHp = (int)stats["mind_hp"];
-        info.Armor = (int)stats["armor"];
-        info.Weapon = (string)stats["weapon"];
-        info.WeaponLevel = (int)stats["weapon_level"];
+        var info = NewEnemy(name, stats, enemyType, power, _colors[colorNames[power]]);
+        info.MinDepth = power * 3 + depth;
+        info.MaxDepth = info.MinDepth + 5;
         Enemies.Add(info);
       }
     }
+  }
+
+  // one colour variant, power picks its weapon tier from "weapon_tiers"
+  private EnemyInfo NewEnemy(string name, Dictionary stats, EnemyType enemyType, int power, Color color)
+  {
+    var info = new EnemyInfo();
+    info.Type = enemyType;
+    info.Name = name;
+    info.Color = color;
+    info.ImageRect = _icons[name];
+    info.Power = power;
+    info.WarHp = (int)stats["war_hp"];
+    info.MindHp = (int)stats["mind_hp"];
+    info.Armor = (int)stats["armor"];
+    info.WarWeapon = Text(stats, "war_weapon");
+    info.MagicWeapon = Text(stats, "magic_weapon");
+    info.WeaponTier = (int)((Array)stats["weapon_tiers"])[power];
+    return info;
   }
 
   private void LoadItems(Dictionary items)
@@ -357,13 +367,10 @@ public class GameDb
     }
   }
 
-  public EnemyInfo FindEnemy(string name)
+  // tier is the colour index, weapons are loaded weakest first
+  public ItemInfo FindWeapon(string weapon, int tier)
   {
-    return Enemies.FirstOrDefault(e => e.Name == name);
-  }
-
-  public ItemInfo FindWeapon(string weapon, int power, int depth)
-  {
-    return Items.FirstOrDefault(i => i.Name == weapon && i.MinDepth <= depth);
+    var tiers = Items.Where(i => i.Name == weapon && i.IsWeapon).ToList();
+    return tiers.Count == 0 ? null : tiers[Mathf.Clamp(tier, 0, tiers.Count - 1)];
   }
 }

@@ -16,6 +16,7 @@ public partial class Hud : Node2D
   private Sprite2D _hauberkSprite;
   private Sprite2D _glovesSprite;
   private Sprite2D _ringSprite;
+  private Sprite2D _keySprite;
   private Label _armorDisplay;
   private Label _arrowsDisplay;
   private Sprite2D _atFeetSprite;
@@ -61,6 +62,7 @@ public partial class Hud : Node2D
     _hauberkSprite = GetNode<Sprite2D>("ArmorItems/HauberkSprite");
     _glovesSprite = GetNode<Sprite2D>("ArmorItems/GlovesSprite");
     _ringSprite = GetNode<Sprite2D>("ArmorItems/RingSprite");
+    _keySprite = GetNode<Sprite2D>("ArmorItems/KeySprite");
 
     foreach (var node in GetNode("Pack").GetChildren())
     {
@@ -120,6 +122,7 @@ public partial class Hud : Node2D
     Assign(_hauberkSprite, PlayerData.GetArmor(ArmorSlot.Hauberk));
     Assign(_glovesSprite, PlayerData.GetArmor(ArmorSlot.Gloves));
     Assign(_ringSprite, PlayerData.GetArmor(ArmorSlot.Ring));
+    Assign(_keySprite, PlayerData.Key);
     foreach (var slot in _packSlots.Values)
     {
       slot.Item = PlayerData.GetSlot(slot.SlotNumber);
