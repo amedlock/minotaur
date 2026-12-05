@@ -51,8 +51,7 @@ public class GameDb
 
   public List<ItemInfo> FindWeapons(LevelInfo info)
   {
-    var result = Items.Where(i => i.IsAllowed(info.LevelType));
-    return result.Where(i => i.MinDepth <= info.Depth).ToList();
+    return Items.Where(i => i.IsWeapon && i.IsAllowed(info.LevelType) && i.MinDepth <= info.Depth).ToList();
   }
 
 

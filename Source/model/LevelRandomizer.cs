@@ -339,7 +339,7 @@ public class LevelRandomizer(DungeonGrid dungeonGrid, GameDb db)
     var weapons = db.FindWeapons(info);
     foreach (var n in GD.Range(weaponCount))
     {
-      if (cells.Count == 0 || armor.Count == 0) break;
+      if (cells.Count == 0 || weapons.Count == 0) break;
 
       TakeRandom(cells).ItemInfo = TakeRandom(weapons);
     }
