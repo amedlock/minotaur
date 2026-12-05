@@ -11,5 +11,6 @@ public enum ItemType
   Container,
   Money,
   Special,
-  Treasure
+  Treasure,
+  Shield
 }

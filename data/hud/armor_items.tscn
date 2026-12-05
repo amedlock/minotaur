@@ -12,6 +12,14 @@ scale = Vector2(0.99, 0.99)
 texture = ExtResource("1_7yiym")
 centered = false
 
+[node name="RingBox" type="Sprite2D" parent="."]
+position = Vector2(61, 60)
+scale = Vector2(0.99, 0.99)
+texture = ExtResource("1_7yiym")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 61, 60)
+
 [node name="HelmetSprite" type="Sprite2D" parent="."]
 visible = false
 position = Vector2(31, 31)
@@ -27,5 +35,11 @@ texture = ExtResource("3_ljqui")
 [node name="BreastplateSprite" type="Sprite2D" parent="."]
 visible = false
 position = Vector2(31, 151)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_ljqui")
+
+[node name="RingSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(92, 88)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("3_ljqui")

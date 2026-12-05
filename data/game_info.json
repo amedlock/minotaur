@@ -135,11 +135,14 @@
 			"crossbow": { "type": "war", "power": [18,24,30,36,42,99], "ammo": "arrows", "projectile": "arrow", "break_chance": 30 },
 			"dagger": { "type": "war", "power": [9,15,21,30,42,57], "single_use": true, "spin": true },
 			"spear": { "type": "war", "power": [21,27,33,42,57,75], "single_use": true },
+			"large_spear": { "type": "war", "power": [27,33,45,69,84,99], "icon": "spear", "single_use": true },
 			"axe": { "type": "war", "power": [15,21,27,36,57,66], "single_use": true, "spin": true },
 			"scroll": { "type": "magic", "power": [3,5,9,13,17,21], "projectile": "fireball", "sound": "lightning", "break_chance": 25 },
 			"book": { "type": "magic", "power": [11,15,19,23,27,65], "projectile": "small_lightning", "sound": "lightning", "break_chance": 25 },
-			"wand": { "type": "magic", "power": [9,13,17,23,33,43], "projectile": "fireball", "sound": "lightning", "break_chance": 25 },
-			"staff": { "type": "magic", "power": [17,21,29,45,55,65], "projectile": "small_lightning", "sound": "lightning", "break_chance": 25 }
+			"wand": { "type": "magic", "power": [9,13,17,23,33,43], "projectile": "small_lightning", "sound": "lightning", "break_chance": 25 },
+			"staff": { "type": "magic", "power": [17,21,29,45,55,65], "projectile": "small_lightning", "sound": "lightning", "break_chance": 25 },
+			"small_fireball": { "type": "magic", "power": [5,9,13,23,33,39], "sound": "fireball", "single_use": true },
+			"large_fireball": { "type": "magic", "power": [13,17,25,33,39,48], "icon": "fireball", "sound": "fireball", "single_use": true }
 		},
 		"armor":{
 			"small_shield": [6,12,18,24,30,36] ,
@@ -174,7 +177,7 @@
 		},    
 		"specials":{
 			"quiver": { "icon": "quiver", "min_level": 1, "color": "Tan", "use": "arrows", "amount": 6 },
-			"food": { "icon": "food", "min_level": 1, "color": "Tan", "use": "food", "amount": 3 },
+			"food": { "icon": "food", "min_level": 1, "color": "Tan", "use": "food", "amount": 6 },
 			"treasure": { "icon": "treasure", "min_level": 1, "color": "Yellow", "use": "win" },
 			"ladder": { "icon": "ladder", "min_level": 1, "color": "Tan", "use": "exit" }
 		}

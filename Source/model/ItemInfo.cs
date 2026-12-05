@@ -14,6 +14,9 @@ public class ItemInfo
   public int MinDepth = 1;
   public string Name;
   public bool NeedsKey = false;
+
+  // where worn armor goes, None for everything else
+  public ArmorSlot Slot = ArmorSlot.None;
   public int Stat1;
   public int Stat2;
 

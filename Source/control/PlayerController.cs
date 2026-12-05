@@ -341,9 +341,9 @@ public partial class PlayerController : Node
         OpenContainer(cell, itemInfo);
         return;
 
+      // a worse piece than the one worn stays on the floor
       case ItemType.Armor or ItemType.MagicArmor:
-        _playerData.AddArmor(itemInfo);
-        RemoveItem();
+        if (_playerData.WearArmor(itemInfo)) RemoveItem();
         return;
 
       default:

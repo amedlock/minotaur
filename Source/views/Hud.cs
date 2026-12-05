@@ -14,6 +14,7 @@ public partial class Hud : Node2D
 {
   private readonly Dictionary<int, PackSlot> _packSlots = new();
   private Sprite2D _amuletSprite;
+  private Sprite2D _ringSprite;
   private Label _armorDisplay;
   private Label _arrowsDisplay;
   private Sprite2D _atFeetSprite;
@@ -57,6 +58,7 @@ public partial class Hud : Node2D
     _helmetSprite = GetNode<Sprite2D>("ArmorItems/HelmetSprite");
     _breastPlateSprite = GetNode<Sprite2D>("ArmorItems/BreastplateSprite");
     _amuletSprite = GetNode<Sprite2D>("ArmorItems/AmuletSprite");
+    _ringSprite = GetNode<Sprite2D>("ArmorItems/RingSprite");
 
     foreach (var node in GetNode("Pack").GetChildren())
     {
@@ -111,6 +113,10 @@ public partial class Hud : Node2D
     Assign(_leftHandSprite, PlayerData.LeftHand);
     Assign(_rightHandSprite, PlayerData.RightHand);
     Assign(_atFeetSprite, _gameModel.ItemAtFeet);
+    Assign(_helmetSprite, PlayerData.GetArmor(ArmorSlot.Helmet));
+    Assign(_breastPlateSprite, PlayerData.GetArmor(ArmorSlot.Breastplate));
+    Assign(_amuletSprite, PlayerData.GetArmor(ArmorSlot.Amulet));
+    Assign(_ringSprite, PlayerData.GetArmor(ArmorSlot.Ring));
     foreach (var slot in _packSlots.Values)
     {
       slot.Item = PlayerData.GetSlot(slot.SlotNumber);

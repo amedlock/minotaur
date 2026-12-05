@@ -24,8 +24,11 @@ public class PlayerData
   private int _healthMax;
   private int _mind;
   private int _mindMax;
-  private int _warArmor;
-  private int _mindArmor;
+
+  public const int HealthCap = 199;
+  public const int MindCap = 99;
+  public const int WarArmorCap = 119;
+  public const int MindArmorCap = 52;
 
   private ItemInfo _leftHand;
   private ItemInfo _rightHand;
@@ -57,7 +60,7 @@ public class PlayerData
   public int HealthMax
   {
     get => _healthMax;
-    set => SetStat(ref _healthMax, value);
+    set => SetStat(ref _healthMax, Mathf.Min(value, HealthCap));
   }
 
   public int Mind
@@ -69,20 +72,19 @@ public class PlayerData
   public int MindMax
   {
     get => _mindMax;
-    set => SetStat(ref _mindMax, value);
+    set => SetStat(ref _mindMax, Mathf.Min(value, MindCap));
   }
 
-  public int WarArmor
-  {
-    get => _warArmor;
-    set => SetStat(ref _warArmor, value);
-  }
+  // helmet, breastplate and a shield in the left hand protect against war weapons
+  public int WarArmor =>
+    Mathf.Min(ArmorRating(ArmorSlot.Helmet) + ArmorRating(ArmorSlot.Breastplate) + ShieldRating, WarArmorCap);
 
-  public int MindArmor
-  {
-    get => _mindArmor;
-    set => SetStat(ref _mindArmor, value);
-  }
+  // amulet and ring protect against magic weapons
+  public int MindArmor => Mathf.Min(ArmorRating(ArmorSlot.Amulet) + ArmorRating(ArmorSlot.Ring), MindArmorCap);
+
+  private int ShieldRating => LeftHand is { ItemType: ItemType.Shield } ? LeftHand.Stat1 : 0;
+
+  private int ArmorRating(ArmorSlot slot) => GetArmor(slot)?.Stat1 ?? 0;
 
   public int WarExp;
   public int MagicExp;
@@ -111,6 +113,9 @@ public class PlayerData
 
   private List<ItemInfo> _slots = [null, null, null, null, null, null, null, null, null];
 
+  // worn armor by ArmorSlot
+  private readonly ItemInfo[] _armor = new ItemInfo[System.Enum.GetValues<ArmorSlot>().Length];
+
   private void SetStat(ref int field, int value)
   {
     if (field == value) return;
@@ -132,6 +137,8 @@ public class PlayerData
       _slots[n] = null;
     }
 
+    System.Array.Clear(_armor);
+
     InventoryChanged?.Invoke();
   }
 
@@ -148,17 +155,22 @@ public class PlayerData
     return _slots[slotNum - 1];
   }
 
-  public void AddArmor(ItemInfo itemInfo)
+  public ItemInfo GetArmor(ArmorSlot slot)
   {
-    switch (itemInfo)
-    {
-      case { ItemType: ItemType.MagicArmor }:
-        MindArmor = Mathf.Min(MindArmor, itemInfo.Stat1);
-        break;
-      case { ItemType: ItemType.Armor }:
-        WarArmor = Mathf.Min(WarArmor, itemInfo.Stat1);
-        break;
-    }
+    return _armor[(int)slot];
+  }
+
+  // wears the piece if it is better than the one in its slot, false if it was not taken
+  public bool WearArmor(ItemInfo item)
+  {
+    if (item.Slot == ArmorSlot.None) return false;
+
+    var worn = GetArmor(item.Slot);
+    if (worn != null && worn.Stat1 >= item.Stat1) return false;
+
+    _armor[(int)item.Slot] = item;
+    InventoryChanged?.Invoke();
+    return true;
   }
 
   // a war gate halves mind and adds twice the loss to health, a magic gate halves health and adds

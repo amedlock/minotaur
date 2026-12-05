@@ -348,7 +348,7 @@ public class LevelRandomizer(DungeonGrid dungeonGrid, GameDb db)
 
   private void AddAmulets(List<MazeCell> cells)
   {
-    var amulets = db.Items.Where(i => i.ItemType == ItemType.Armor).ToList();
+    var amulets = db.Items.Where(i => i.Slot == ArmorSlot.Amulet).ToList();
     foreach (var n in GD.Range(_rng.RandiRange(0, 3)))
     {
       if (cells.Count == 0 || amulets.Count == 0) break;

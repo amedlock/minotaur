@@ -15,7 +15,7 @@ namespace minotaur.Source.model;
 public class GameDb
 {
   private static readonly List<string> WarColors = ["Tan", "Orange", "Blue", "Grey", "Yellow", "White"];
-  private static readonly List<string> MagicColors = ["Blue", "Grey", "White", "Pink", "Red", "Purple"];
+  private static readonly List<string> MagicColors = ["Blue", "Grey", "White", "Pink", "Orange", "Purple"];
   private static readonly List<string> ContainerColors = ["Tan", "Orange", "Blue"];
 
   private readonly System.Collections.Generic.Dictionary<string, Color> _colors = new();
@@ -55,7 +55,7 @@ public class GameDb
 
   public List<ItemInfo> FindArmor(LevelInfo info)
   {
-    return Items.Where(i => i.ItemType == ItemType.Armor && i.MinDepth <= info.Depth).ToList();
+    return Items.Where(i => i.ItemType is ItemType.Armor or ItemType.Shield && i.MinDepth <= info.Depth).ToList();
   }
 
   private bool IsAllowed(EnemyInfo enemy, LevelInfo levelInfo)
@@ -249,7 +249,8 @@ public class GameDb
       foreach (var power in (Array)info["power"])
       {
         var minLvl = n * 2 + 1;
-        var item = AddItem(name, itemType, _icons[name], _colors[colorNames[n]], minLvl, (int)power, 0);
+        var icon = _icons[Text(info, "icon") ?? name];
+        var item = AddItem(name, itemType, icon, _colors[colorNames[n]], minLvl, (int)power, 0);
         item.Ammo = Text(info, "ammo");
         item.Sound = Text(info, "sound");
         item.Spin = Flag(info, "spin");
@@ -269,11 +270,14 @@ public class GameDb
     {
       var name = (string)pair.Key;
       var values = (Array)pair.Value;
+      var slot = SlotFor(name);
+      var itemType = slot == ArmorSlot.None ? ItemType.Shield : ItemType.Armor;
       var n = 0;
       foreach (int value in values)
       {
         var minLvl = n * 2 + 1;
-        AddItem(name, ItemType.Armor, _icons[name], _colors[colorNames[n]], minLvl, value, 0);
+        var item = AddItem(name, itemType, _icons[name], _colors[colorNames[n]], minLvl, value, 0);
+        item.Slot = slot;
         n += 1;
       }
     }
@@ -285,9 +289,16 @@ public class GameDb
     foreach (var pair in data)
     {
       var colorName = (string)pair.Key;
-      AddItem(name, itemType, icon, _colors[colorName], (int)pair.Value, n, 0);
+      var item = AddItem(name, itemType, icon, _colors[colorName], (int)pair.Value, n, 0);
+      item.Slot = SlotFor(name);
       n += 1;
     }
+  }
+
+  // the armor slot an item of this name is worn in, None for anything else (shields are held)
+  private static ArmorSlot SlotFor(string name)
+  {
+    return Enum.TryParse(name, true, out ArmorSlot slot) ? slot : ArmorSlot.None;
   }
 
   private void LoadContainers(Dictionary data)

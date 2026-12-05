@@ -148,6 +148,7 @@ public partial class GameModel : Node
     PlayerData.ClearSlots();
 
     PlayerData.RightHand = GameDb.FindItem("bow");
+    PlayerData.LeftHand = null;
     switch (skill)
     {
       case 1:
@@ -157,7 +158,7 @@ public partial class GameModel : Node
         break;
       case 2:
         PlayerData.Health = 16;
-        PlayerData.Mind = 7;
+        PlayerData.Mind = 8;
         break;
       case 3:
         PlayerData.Health = 14;
