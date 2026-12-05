@@ -151,13 +151,12 @@ public partial class GameModel : Node
     PlayerData.ClearSlots();
 
     PlayerData.RightHand = GameDb.FindItem("bow");
-    PlayerData.LeftHand = null;
     switch (skill)
     {
       case 1:
         PlayerData.Health = 18;
         PlayerData.Mind = 9;
-        PlayerData.LeftHand = GameDb.FindItem("small_shield");
+        PlayerData.WearArmor(GameDb.FindItem("small_shield"));
         break;
       case 2:
         PlayerData.Health = 16;
@@ -292,26 +291,5 @@ public partial class GameModel : Node
     return GameDb.FindWeapon(name, enemyInfo.WeaponTier);
   }
 
-  // food restores this many points each, fewer on harder skills
-  private float PointsPerFood => Skill switch
-  {
-    1 or 2 => 2f,
-    3 => 1f,
-    _ => 0.5f
-  };
 
-  // heals missing health then mind, spending whole food units; false if nothing could be healed
-  public bool Rest()
-  {
-    var p = PlayerData;
-    int missing = p.HealthMax - p.Health + p.MindMax - p.Mind;
-    int healed = Mathf.Min(missing, Mathf.FloorToInt(p.Food * PointsPerFood));
-    if (healed <= 0) return false;
-
-    p.Food -= Mathf.CeilToInt(healed / PointsPerFood);
-    int toHealth = Mathf.Min(healed, p.HealthMax - p.Health);
-    p.Health += toHealth;
-    p.Mind += healed - toHealth;
-    return true;
-  }
 }

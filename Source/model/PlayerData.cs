@@ -31,7 +31,6 @@ public class PlayerData
   public const int WarArmorCap = 119;
   public const int MindArmorCap = 52;
 
-  private ItemInfo _leftHand;
   private ItemInfo _rightHand;
   private ItemInfo _key;
 
@@ -77,16 +76,14 @@ public class PlayerData
     set => SetStat(ref _mindMax, Mathf.Min(value, MindCap));
   }
 
-  // every worn piece and a shield in the left hand has a war (Stat1) and a spiritual (Stat2) rating
+  // every worn piece, the left-hand shield included, has a war (Stat1) and a spiritual (Stat2) rating
   public int WarArmor => Mathf.Min(Protection().Sum(i => i.Stat1), WarArmorCap);
 
   public int MindArmor => Mathf.Min(Protection().Sum(i => i.Stat2) + SynergyBonus(), MindArmorCap);
 
-  // the worn pieces and a left-hand shield
   private IEnumerable<ItemInfo> Protection()
   {
-    var held = LeftHand is { ItemType: ItemType.Shield } ? LeftHand : null;
-    return _armor.Append(held).Where(i => i != null);
+    return _armor.Where(i => i != null);
   }
 
   // wearing several armor pieces (not the ring) adds spiritual protection
@@ -111,11 +108,8 @@ public class PlayerData
 
   public bool IsDead => Health <= 0 || Mind <= 0;
 
-  public ItemInfo LeftHand
-  {
-    get => _leftHand;
-    set => SetItem(ref _leftHand, value);
-  }
+  // the left hand only holds a shield
+  public ItemInfo LeftHand => GetArmor(ArmorSlot.Shield);
 
   public ItemInfo RightHand
   {
@@ -186,7 +180,7 @@ public class PlayerData
     return _armor[(int)slot];
   }
 
-  // wears the piece if it is better than the one in its slot, false if it was not taken
+  // wears the piece if it is better than the one in its slot, false if it was not
   public bool WearArmor(ItemInfo item)
   {
     if (item.Slot == ArmorSlot.None) return false;
@@ -199,7 +193,7 @@ public class PlayerData
     return true;
   }
 
-  // keeps the key if it is better than the one held, false if it was not taken
+  // keeps the key if it is better than the one held, false if it was not
   public bool TakeKey(ItemInfo key)
   {
     if (Key != null && Key.Stat1 >= key.Stat1) return false;
@@ -230,6 +224,26 @@ public class PlayerData
         return;
       }
     }
+  }
+
+  // food restores this many war and spiritual points per unit when resting
+  private const int FoodHealth = 5;
+  private const int FoodMind = 2;
+
+  // spends the food needed to fill health and mind, up to the food held; false if nothing healed
+  public bool Rest()
+  {
+    int missingHealth = HealthMax - Health;
+    int missingMind = MindMax - Mind;
+    int needed = Mathf.Max(Mathf.CeilToInt(missingHealth / (float)FoodHealth),
+      Mathf.CeilToInt(missingMind / (float)FoodMind));
+    int units = Mathf.Min(needed, Food);
+    if (units <= 0) return false;
+
+    Food -= units;
+    Health += Mathf.Min(missingHealth, units * FoodHealth);
+    Mind += Mathf.Min(missingMind, units * FoodMind);
+    return true;
   }
 
   // use is what the special item gives, "arrows" or "food"

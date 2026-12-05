@@ -143,13 +143,11 @@ public partial class Hud : Node2D
   // this needs to delegate to a controller
   public void PackSlotClicked(int slot, InputEvent inputEvent)
   {
-    if (inputEvent is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left })
+    // any mouse button, but not the wheel
+    if (inputEvent is InputEventMouseButton
+        { Pressed: true, ButtonIndex: MouseButton.Left or MouseButton.Right or MouseButton.Middle })
     {
-      _controller.ClickSlot(slot, false);
-    }
-    else if (inputEvent is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Right } rightClick)
-    {
-      _controller.ClickSlot(slot, true);
+      _controller.ClickSlot(slot);
     }
   }
 
@@ -168,10 +166,6 @@ public partial class Hud : Node2D
     if (@event is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left })
     {
       _controller.ClickRightHand();
-    }
-    else if (@event is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Right })
-    {
-      _controller.SwapHands();
     }
   }
 

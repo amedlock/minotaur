@@ -8,5 +8,6 @@ public enum ArmorSlot
   Breastplate,
   Hauberk,
   Gloves,
-  Ring
+  Ring,
+  Shield
 }

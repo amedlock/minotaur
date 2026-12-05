@@ -182,7 +182,7 @@
 		},
 		"specials":{
 			"quiver": { "icon": "quiver", "min_level": 1, "color": "Tan", "use": "arrows", "amount": 6 },
-			"food": { "icon": "food", "min_level": 1, "color": "Tan", "use": "food", "amount": 6 },
+			"food": { "icon": "food", "min_level": 1, "color": "Tan", "use": "food", "amount": 6, "amount_max": 9 },
 			"treasure": { "icon": "treasure", "min_level": 1, "color": "Yellow", "use": "win" },
 			"ladder": { "icon": "ladder", "min_level": 1, "color": "Tan", "use": "exit" }
 		}

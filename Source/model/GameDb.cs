@@ -58,7 +58,7 @@ public class GameDb
 
   public List<ItemInfo> FindArmor(LevelInfo info)
   {
-    return Items.Where(i => i.ItemType is ItemType.Armor or ItemType.Shield && i.MinDepth <= info.Depth).ToList();
+    return Items.Where(i => i.ItemType == ItemType.Armor && i.MinDepth <= info.Depth).ToList();
   }
 
   public List<ItemInfo> FindRings(LevelInfo info)
@@ -245,6 +245,7 @@ public class GameDb
       item.Color = _colors[(string)info["color"]];
       item.Use = Text(info, "use");
       item.Stat1 = Number(info, "amount");
+      item.Stat2 = Mathf.Max(Number(info, "amount_max"), item.Stat1);
       item.ItemType = ItemType.Special;
       Items.Add(item);
     }
@@ -285,12 +286,7 @@ public class GameDb
     {
       var name = (string)pair.Key;
       var slot = slotOf ?? SlotFor(name);
-      var itemType = slot switch
-      {
-        ArmorSlot.None => ItemType.Shield,
-        ArmorSlot.Ring => ItemType.MagicArmor,
-        _ => ItemType.Armor
-      };
+      var itemType = slot == ArmorSlot.Ring ? ItemType.MagicArmor : ItemType.Armor;
       var n = 0;
       foreach (var value in (Array)pair.Value)
       {
@@ -314,9 +310,10 @@ public class GameDb
     }
   }
 
-  // the armor slot an item of this name is worn in, None for anything else (shields are held)
+  // the armor slot an item of this name is worn in, both shield sizes go in the left hand
   private static ArmorSlot SlotFor(string name)
   {
+    if (name.EndsWith("shield")) return ArmorSlot.Shield;
     return Enum.TryParse(name, true, out ArmorSlot slot) ? slot : ArmorSlot.None;
   }
 

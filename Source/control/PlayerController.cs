@@ -191,7 +191,7 @@ public partial class PlayerController : Node
     _playerData.MagicExp = _playerData.MagicExp % 5;
     _playerData.HealthMax += hpGain;
     _playerData.MindMax += mindGain;
-    if (_gameModel.Rest()) _playerData.NeedsRest = false;
+    if (_playerData.Rest()) _playerData.NeedsRest = false;
   }
 
 
@@ -207,20 +207,12 @@ public partial class PlayerController : Node
   }
 
 
-  public void ClickSlot(int slotNum, bool rightClick)
+  // a pack slot swaps with the right hand, the left hand only holds a shield
+  public void ClickSlot(int slotNum)
   {
-    if (rightClick)
-    {
-      var item = _playerData.GetSlot(slotNum);
-      _playerData.SetSlot(slotNum, _playerData.RightHand);
-      _playerData.RightHand = item;
-    }
-    else
-    {
-      var item = _playerData.GetSlot(slotNum);
-      _playerData.SetSlot(slotNum, _playerData.LeftHand);
-      _playerData.LeftHand = item;
-    }
+    var item = _playerData.GetSlot(slotNum);
+    _playerData.SetSlot(slotNum, _playerData.RightHand);
+    _playerData.RightHand = item;
   }
 
   public void ClickFeet()
@@ -260,11 +252,6 @@ public partial class PlayerController : Node
       // no fighting through a wall or a closed door
       StartCombat(_gameModel.CellAhead, true);
     }
-  }
-
-  public void SwapHands()
-  {
-    (_playerData.LeftHand, _playerData.RightHand) = (_playerData.RightHand, _playerData.LeftHand);
   }
 
   // items at the feet can only be touched while standing still, not mid-move or in combat
@@ -313,7 +300,7 @@ public partial class PlayerController : Node
           _mainGame.WonGame();
           return;
         case "arrows" or "food":
-          _playerData.AddSpecial(itemInfo.Use, itemInfo.Stat1);
+          _playerData.AddSpecial(itemInfo.Use, GD.RandRange(itemInfo.Stat1, itemInfo.Stat2));
           RemoveItem();
           return;
       }
@@ -336,13 +323,15 @@ public partial class PlayerController : Node
         OpenContainer(cell, itemInfo);
         return;
 
-      // a worse piece than the one worn stays on the floor
+      // taken off the floor either way, a piece no better than the one held is discarded
       case ItemType.Armor or ItemType.MagicArmor:
-        if (_playerData.WearArmor(itemInfo)) RemoveItem();
+        _playerData.WearArmor(itemInfo);
+        RemoveItem();
         return;
 
       case ItemType.Key:
-        if (_playerData.TakeKey(itemInfo)) RemoveItem();
+        _playerData.TakeKey(itemInfo);
+        RemoveItem();
         return;
 
       default:
